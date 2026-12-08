@@ -97,7 +97,7 @@ export function App() {
     activeSectionId === "contact" ? "journey" : activeSectionId;
 
   return (
-    <div className="min-h-screen bg-[#F3EEE3] text-[#111111]">
+    <div className="min-h-screen overflow-x-clip bg-[#F3EEE3] text-[#111111]">
       <TopBreadcrumbBar
         active={{
           sectionId: currentMeta.id,

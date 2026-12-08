@@ -11,7 +11,7 @@ import {
   ArchitecturalButton,
   BrandSquircle,
 } from "@/components/ui/architectural-chrome";
-import { cn } from "@/lib/utils";
+import { cn, useCanHover } from "@/lib/utils";
 
 interface HeroFloatCard {
   id: string;
@@ -336,12 +336,14 @@ function InteractiveHeroCard({
   mouseX,
   mouseY,
   scrollProgress,
+  canHover,
   onSelect,
 }: {
   card: HeroFloatCard;
   mouseX: ReturnType<typeof useSpring>;
   mouseY: ReturnType<typeof useSpring>;
   scrollProgress: ReturnType<typeof useScroll>["scrollYProgress"];
+  canHover: boolean;
   onSelect: (card: HeroFloatCard) => void;
 }) {
   const reduce = useReducedMotion();
@@ -355,6 +357,8 @@ function InteractiveHeroCard({
   const scrollX = useTransform(scrollProgress, [0, 0.9], [0, card.spreadX]);
   const scrollY = useTransform(scrollProgress, [0, 0.9], [0, card.spreadY]);
   const scrollOpacity = useTransform(scrollProgress, [0, 0.78], [1, 0.08]);
+
+  const enableTilt = canHover && !reduce;
 
   return (
     <motion.div
@@ -372,13 +376,13 @@ function InteractiveHeroCard({
       <motion.button
         type="button"
         onClick={() => onSelect(card)}
-        onMouseEnter={() => setHovered(true)}
+        onMouseEnter={() => canHover && setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         initial={reduce ? false : { opacity: 0, scale: 0.92, filter: "blur(6px)" }}
         animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
         transition={{ duration: 0.65, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
         style={
-          reduce
+          !enableTilt
             ? { rotate: card.baseRotate }
             : {
                 x: parallaxX,
@@ -411,6 +415,7 @@ export function HeyHeroSection({
 }) {
   const sectionRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
+  const canHover = useCanHover();
 
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
@@ -423,7 +428,7 @@ export function HeyHeroSection({
   });
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (!sectionRef.current || reduce) return;
+    if (!sectionRef.current || reduce || !canHover) return;
     const rect = sectionRef.current.getBoundingClientRect();
     rawX.set((e.clientX - rect.left) / rect.width - 0.5);
     rawY.set((e.clientY - rect.top) / rect.height - 0.5);
@@ -442,6 +447,8 @@ export function HeyHeroSection({
     onNavigate(card.targetSection);
   };
 
+  const mobileCards = HERO_CARDS.filter((c) => c.id !== "dsa-card");
+
   return (
     <section
       id="hey"
@@ -449,7 +456,7 @@ export function HeyHeroSection({
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       aria-label="Hero introduction"
-      className="arch-grid-light relative flex min-h-[calc(100dvh-3.5rem)] w-full flex-col items-center justify-center overflow-hidden bg-[#F3EEE3] px-4 py-16 sm:px-8 lg:py-24"
+      className="arch-grid-light relative flex min-h-[calc(100dvh-3.5rem)] w-full flex-col items-center justify-center overflow-x-clip bg-[#F3EEE3] px-4 pb-28 pt-12 sm:px-6 sm:pt-16 lg:px-12 lg:py-24"
     >
       {/* Subtle architectural + crosshair nodes at grid intersections */}
       <div
@@ -470,7 +477,7 @@ export function HeyHeroSection({
         </span>
       </div>
 
-      {/* 6 Floating Peripheral Interactive Project Cards (Desktop) */}
+      {/* 7 Floating Peripheral Interactive Project Cards (Desktop lg+) */}
       {HERO_CARDS.map((card) => (
         <InteractiveHeroCard
           key={card.id}
@@ -478,11 +485,12 @@ export function HeyHeroSection({
           mouseX={mouseX}
           mouseY={mouseY}
           scrollProgress={scrollYProgress}
+          canHover={canHover}
           onSelect={handleCardSelect}
         />
       ))}
 
-      {/* 3 Floating Cursor Role Badges */}
+      {/* 3 Floating Cursor Role Badges (Desktop lg+) */}
       <FloatingCursorChip
         label="User"
         tone="accent"
@@ -513,7 +521,7 @@ export function HeyHeroSection({
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-20 mx-auto max-w-2xl text-center"
       >
-        <h1 className="text-[2.35rem] font-semibold leading-[1.12] tracking-[-0.03em] text-[#111111] sm:text-5xl lg:text-[3.75rem]">
+        <h1 className="text-[clamp(2rem,8.2vw,3.75rem)] font-semibold leading-[1.12] tracking-[-0.03em] text-[#111111]">
           I build web apps that{" "}
           <span className="inline-flex items-center align-middle">
             <BrandSquircle className="mx-1 -translate-y-0.5 sm:mx-1.5" />
@@ -541,22 +549,24 @@ export function HeyHeroSection({
         </div>
       </motion.div>
 
-      {/* Mobile Compact Preview Strip (Replaces floating peripheral cards cleanly on < lg) */}
-      <div className="relative z-20 mt-12 grid w-full max-w-md grid-cols-2 gap-3 lg:hidden">
-        {HERO_CARDS.filter((c) =>
-          ["sih-surveillance", "schemeflow", "chirpdesk", "mega-store"].includes(
-            c.id
-          )
-        ).map((card) => (
-          <button
-            key={card.id}
-            type="button"
-            onClick={() => handleCardSelect(card)}
-            className="overflow-hidden rounded-xl border border-[#111111]/10 bg-[#FAF7F2] text-left shadow-sm transition-transform active:scale-[0.98]"
-          >
-            {card.preview}
-          </button>
-        ))}
+      {/* Mobile & Tablet Horizontal Touch-Scrollable Snap Carousel (< lg) */}
+      <div className="relative z-20 mt-12 w-full max-w-3xl lg:hidden">
+        <div className="mb-2.5 flex items-center justify-between px-1 font-mono text-[10px] font-semibold tracking-wider text-[#5C554C] uppercase">
+          <span>SHIPPED BUILDS</span>
+          <span>SWIPE →</span>
+        </div>
+        <div className="no-scrollbar flex w-full snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2">
+          {mobileCards.map((card) => (
+            <button
+              key={card.id}
+              type="button"
+              onClick={() => handleCardSelect(card)}
+              className="w-[76vw] max-w-[280px] shrink-0 snap-center overflow-hidden rounded-2xl border border-[#111111]/12 bg-[#FAF7F2] text-left shadow-[0_8px_22px_rgba(17,17,17,0.06)] transition-transform active:scale-[0.98] sm:w-[270px]"
+            >
+              {card.preview}
+            </button>
+          ))}
+        </div>
       </div>
     </section>
   );

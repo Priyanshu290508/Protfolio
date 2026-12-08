@@ -10,7 +10,7 @@ import {
 import { ArrowUpRight, CheckCircle2, Eye, X } from "lucide-react";
 import { PORTFOLIO_PROJECTS, type ProjectItem } from "@/data/portfolio";
 import { ArchitecturalButton } from "@/components/ui/architectural-chrome";
-import { cn } from "@/lib/utils";
+import { cn, useCanHover } from "@/lib/utils";
 
 /* ---------------------------------------------------------------------------------------------------------------
  * Bespoke Interactive Project UI Mockups (100% Priyanshu's Real Projects)
@@ -19,8 +19,8 @@ import { cn } from "@/lib/utils";
 function ProjectUiPreview({ projectId }: { projectId: string }) {
   if (projectId === "sih-surveillance") {
     return (
-      <div className="flex h-full flex-col justify-between bg-[#FAF7F2] p-5 text-[#111111]">
-        <div className="flex items-center justify-between border-b border-[#111111]/10 pb-3">
+      <div className="flex h-full flex-col justify-between bg-[#FAF7F2] p-4 text-[#111111] sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#111111]/10 pb-3">
           <div className="flex min-w-0 items-center gap-2">
             <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#D9541E]" />
             <span className="truncate font-mono text-[11px] font-semibold">
@@ -36,7 +36,7 @@ function ProjectUiPreview({ projectId }: { projectId: string }) {
           <div className="text-sm font-bold tracking-tight">
             Automated Border Monitoring &amp; Risk Scoring
           </div>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-3">
             {[
               { name: "Perimeter Feed", sub: "Active Scan" },
               { name: "Risk Engine", sub: "Explainable AI" },
@@ -57,7 +57,7 @@ function ProjectUiPreview({ projectId }: { projectId: string }) {
           </div>
         </div>
 
-        <div className="flex items-center justify-between rounded-xl border border-[#111111]/8 bg-white px-3.5 py-2.5 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#111111]/8 bg-white px-3.5 py-2.5 text-xs">
           <span className="font-mono text-[11px] text-[#5C554C]">
             Detection • Risk Score • Triage
           </span>
@@ -71,8 +71,8 @@ function ProjectUiPreview({ projectId }: { projectId: string }) {
 
   if (projectId === "schemeflow") {
     return (
-      <div className="flex h-full flex-col justify-between bg-[#FAF7F2] p-5 text-[#111111]">
-        <div className="flex items-center justify-between border-b border-[#111111]/10 pb-3">
+      <div className="flex h-full flex-col justify-between bg-[#FAF7F2] p-4 text-[#111111] sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#111111]/10 pb-3">
           <div className="flex min-w-0 items-center gap-2">
             <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#D9541E]" />
             <span className="truncate font-mono text-[11px] font-semibold">
@@ -88,7 +88,7 @@ function ProjectUiPreview({ projectId }: { projectId: string }) {
           <div className="text-sm font-bold tracking-tight">
             Government Scheme Discovery &amp; Eligibility Flow
           </div>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-3">
             {[
               { name: "Student Aid", pct: "96% match" },
               { name: "MSME Grant", pct: "88% match" },
@@ -109,7 +109,7 @@ function ProjectUiPreview({ projectId }: { projectId: string }) {
           </div>
         </div>
 
-        <div className="flex items-center justify-between rounded-xl border border-[#111111]/8 bg-white px-3.5 py-2.5 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#111111]/8 bg-white px-3.5 py-2.5 text-xs">
           <span className="font-mono text-[11px] text-[#5C554C]">
             Filter: Age • State • Category
           </span>
@@ -123,8 +123,8 @@ function ProjectUiPreview({ projectId }: { projectId: string }) {
 
   if (projectId === "balancebook") {
     return (
-      <div className="flex h-full flex-col justify-between bg-[#FFFFFF] p-5 text-[#111111]">
-        <div className="flex items-center justify-between border-b border-[#111111]/10 pb-3">
+      <div className="flex h-full flex-col justify-between bg-[#FFFFFF] p-4 text-[#111111] sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#111111]/10 pb-3">
           <span className="font-mono text-[11px] font-semibold text-[#111111]">
             BalanceBook // Daily Ledger
           </span>
@@ -134,8 +134,8 @@ function ProjectUiPreview({ projectId }: { projectId: string }) {
           </span>
         </div>
 
-        <div className="my-4 grid grid-cols-3 gap-2.5">
-          <div className="col-span-2 rounded-xl bg-[#111111] p-3.5 text-[#F3EEE3]">
+        <div className="my-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          <div className="rounded-xl bg-[#111111] p-3.5 text-[#F3EEE3] sm:col-span-2">
             <div className="font-mono text-[10px] text-[#9C968D]">
               CLOSING BALANCE
             </div>
@@ -146,7 +146,7 @@ function ProjectUiPreview({ projectId }: { projectId: string }) {
               <div className="h-full w-3/4 rounded-full bg-[#5A9A4E]" />
             </div>
           </div>
-          <div className="flex flex-col justify-between rounded-xl border border-[#111111]/10 bg-[#FAF7F2] p-3">
+          <div className="flex flex-row items-center justify-between rounded-xl border border-[#111111]/10 bg-[#FAF7F2] p-3 sm:flex-col sm:items-start">
             <div className="font-mono text-[10px] text-[#5C554C]">ENTRIES</div>
             <div className="text-lg font-bold tabular-nums">148</div>
             <div className="font-mono text-[10px] text-[#5A9A4E]">Reconciled</div>
@@ -154,13 +154,13 @@ function ProjectUiPreview({ projectId }: { projectId: string }) {
         </div>
 
         <div className="space-y-1.5 font-mono text-[11px]">
-          <div className="flex items-center justify-between rounded-lg bg-[#F3EEE3]/70 px-3 py-1.5">
-            <span>Client Milestone #04</span>
-            <span className="font-semibold text-[#5A9A4E]">+₹24,000</span>
+          <div className="flex items-center justify-between gap-2 rounded-lg bg-[#F3EEE3]/70 px-3 py-1.5">
+            <span className="truncate">Client Milestone #04</span>
+            <span className="shrink-0 font-semibold text-[#5A9A4E]">+₹24,000</span>
           </div>
-          <div className="flex items-center justify-between rounded-lg bg-[#F3EEE3]/45 px-3 py-1.5">
-            <span>Cloud Hosting &amp; DNS</span>
-            <span className="font-semibold text-[#D9541E]">-₹1,450</span>
+          <div className="flex items-center justify-between gap-2 rounded-lg bg-[#F3EEE3]/45 px-3 py-1.5">
+            <span className="truncate">Cloud Hosting &amp; DNS</span>
+            <span className="shrink-0 font-semibold text-[#D9541E]">-₹1,450</span>
           </div>
         </div>
       </div>
@@ -169,36 +169,38 @@ function ProjectUiPreview({ projectId }: { projectId: string }) {
 
   if (projectId === "chirpdesk") {
     return (
-      <div className="flex h-full flex-col justify-between bg-[#141414] p-5 text-[#F3EEE3]">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3">
-          <div className="flex items-center gap-2 font-mono text-[11px]">
-            <span className="h-2 w-2 rounded-full bg-[#5A9A4E]" />
-            <span>Chirpdesk // WhatsApp Cloud + Gemini</span>
+      <div className="flex h-full flex-col justify-between bg-[#141414] p-4 text-[#F3EEE3] sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+          <div className="flex min-w-0 items-center gap-2 font-mono text-[11px]">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#5A9A4E]" />
+            <span className="truncate">Chirpdesk // WhatsApp Cloud + Gemini</span>
           </div>
-          <span className="rounded bg-[#D9541E] px-2 py-0.5 font-mono text-[10px] font-semibold text-white">
+          <span className="shrink-0 rounded bg-[#D9541E] px-2 py-0.5 font-mono text-[10px] font-semibold text-white">
             FASTAPI + SUPABASE
           </span>
         </div>
 
-        <div className="my-4 grid grid-cols-5 gap-2.5">
-          <div className="col-span-2 space-y-1.5 rounded-xl border border-white/10 bg-[#1D1D1D] p-2.5">
+        <div className="my-4 grid grid-cols-1 gap-2.5 sm:grid-cols-5">
+          <div className="space-y-1.5 rounded-xl border border-white/10 bg-[#1D1D1D] p-2.5 sm:col-span-2">
             <div className="font-mono text-[9px] text-[#9C968D]">LIVE INBOX</div>
-            {["Aarav S.", "Meera K.", "Rohan P."].map((name, i) => (
-              <div
-                key={name}
-                className={cn(
-                  "rounded-lg px-2 py-1.5 text-[10px]",
-                  i === 0
-                    ? "border border-[#D9541E]/50 bg-[#D9541E]/15 text-white"
-                    : "bg-white/5 text-[#9C968D]"
-                )}
-              >
-                {name}
-              </div>
-            ))}
+            <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-1">
+              {["Aarav S.", "Meera K.", "Rohan P."].map((name, i) => (
+                <div
+                  key={name}
+                  className={cn(
+                    "truncate rounded-lg px-2 py-1.5 text-[10px]",
+                    i === 0
+                      ? "border border-[#D9541E]/50 bg-[#D9541E]/15 text-white"
+                      : "bg-white/5 text-[#9C968D]"
+                  )}
+                >
+                  {name}
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="col-span-3 flex flex-col justify-between rounded-xl border border-white/10 bg-[#1D1D1D] p-3">
+          <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-[#1D1D1D] p-3 sm:col-span-3">
             <div className="space-y-2 text-[10.5px]">
               <div className="w-4/5 rounded-lg bg-white/10 px-2.5 py-1.5 text-[#F3EEE3]">
                 Can I get today’s wholesale rate sheet?
@@ -207,14 +209,14 @@ function ProjectUiPreview({ projectId }: { projectId: string }) {
                 Gemini AI: Sent updated Q4 rates + alert subscription!
               </div>
             </div>
-            <div className="mt-2 flex items-center justify-between border-t border-white/10 pt-2 font-mono text-[9px] text-[#9C968D]">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2 font-mono text-[9px] text-[#9C968D]">
               <span>Broadcast Queue: Ready</span>
               <span className="text-[#77d98e]">Webhook 200 OK</span>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center justify-between font-mono text-[10px] text-[#9C968D]">
+        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#9C968D]">
           <span>Rate Alerts • Auto-Replies • Broadcasts</span>
           <span className="text-[#F3EEE3]">24/7 Pipeline</span>
         </div>
@@ -224,8 +226,8 @@ function ProjectUiPreview({ projectId }: { projectId: string }) {
 
   if (projectId === "mega-store") {
     return (
-      <div className="flex h-full flex-col justify-between bg-[#F3EEE3] p-5 text-[#111111]">
-        <div className="flex items-center justify-between border-b border-[#111111]/10 pb-3">
+      <div className="flex h-full flex-col justify-between bg-[#F3EEE3] p-4 text-[#111111] sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#111111]/10 pb-3">
           <div className="flex min-w-0 items-center gap-2">
             <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#D9541E]" />
             <span className="truncate font-mono text-[11px] font-semibold">
@@ -238,7 +240,7 @@ function ProjectUiPreview({ projectId }: { projectId: string }) {
         </div>
 
         <div className="my-4 space-y-2.5">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#111111] font-mono text-[10px] font-bold text-[#F3EEE3]">
                 MS
@@ -252,7 +254,7 @@ function ProjectUiPreview({ projectId }: { projectId: string }) {
             </span>
           </div>
 
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-3">
             {[
               { name: "Featured Drop", tag: "Curated" },
               { name: "New Arrivals", tag: "24 Items" },
@@ -278,7 +280,7 @@ function ProjectUiPreview({ projectId }: { projectId: string }) {
           </div>
         </div>
 
-        <div className="flex items-center justify-between rounded-xl border border-[#111111]/10 bg-[#FAF7F2] px-3.5 py-2.5 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#111111]/10 bg-[#FAF7F2] px-3.5 py-2.5 text-xs">
           <span className="font-mono text-[10.5px] text-[#5C554C]">
             Browse Catalog • Responsive Storefront
           </span>
@@ -292,8 +294,8 @@ function ProjectUiPreview({ projectId }: { projectId: string }) {
 
   // Retail Inventory & PO Engine
   return (
-    <div className="flex h-full flex-col justify-between bg-[#FAF7F2] p-5 text-[#111111]">
-      <div className="flex items-center justify-between border-b border-[#111111]/10 pb-3">
+    <div className="flex h-full flex-col justify-between bg-[#FAF7F2] p-4 text-[#111111] sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#111111]/10 pb-3">
         <span className="font-mono text-[11px] font-semibold">
           Retail Inventory &amp; PO Engine
         </span>
@@ -309,22 +311,22 @@ function ProjectUiPreview({ projectId }: { projectId: string }) {
         ].map((row) => (
           <div
             key={row.sku}
-            className="flex items-center justify-between rounded-xl border border-[#111111]/10 bg-white px-3.5 py-2.5"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#111111]/10 bg-white px-3.5 py-2.5"
           >
-            <div>
-              <div className="text-xs font-semibold">{row.sku}</div>
+            <div className="min-w-0">
+              <div className="truncate text-xs font-semibold">{row.sku}</div>
               <div className="font-mono text-[10px] text-[#5C554C]">
                 {row.avail}
               </div>
             </div>
-            <span className="rounded-md bg-[#D9541E]/12 px-2 py-1 font-mono text-[10px] font-semibold text-[#D9541E]">
+            <span className="shrink-0 rounded-md bg-[#D9541E]/12 px-2 py-1 font-mono text-[10px] font-semibold text-[#D9541E]">
               {row.lock}
             </span>
           </div>
         ))}
       </div>
 
-      <div className="flex items-center justify-between rounded-xl bg-[#111111] px-3.5 py-2.5 text-xs text-[#F3EEE3]">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#111111] px-3.5 py-2.5 text-xs text-[#F3EEE3]">
         <span className="font-mono text-[10.5px]">
           Virtual Reserve Stock-Locking
         </span>
@@ -352,6 +354,9 @@ function ProjectBentoRow({
   onInspect: (project: ProjectItem) => void;
 }) {
   const reduce = useReducedMotion();
+  const canHover = useCanHover();
+  const enableTilt = canHover && !reduce;
+
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
   const smoothX = useSpring(rawX, { stiffness: 180, damping: 24 });
@@ -360,7 +365,7 @@ function ProjectBentoRow({
   const rotateY = useTransform(smoothX, [-0.5, 0.5], [-5, 5]);
 
   const handleFrameMove = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (reduce) return;
+    if (!enableTilt) return;
     const rect = e.currentTarget.getBoundingClientRect();
     rawX.set((e.clientX - rect.left) / rect.width - 0.5);
     rawY.set((e.clientY - rect.top) / rect.height - 0.5);
@@ -372,6 +377,42 @@ function ProjectBentoRow({
   };
 
   const externalHref = project.liveUrl ?? project.githubUrl;
+
+  const renderActions = () => (
+    <div className="flex flex-wrap items-center gap-3">
+      {externalHref ? (
+        <ArchitecturalButton
+          href={externalHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          variant="light"
+          arrow="up-right"
+        >
+          {project.actionLabel}
+        </ArchitecturalButton>
+      ) : (
+        <button
+          type="button"
+          onClick={() => onInspect(project)}
+          className="group inline-flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl border border-[#111111]/12 bg-[#FFFFFF] p-1.5 pl-4 text-sm font-semibold tracking-tight text-[#111111] shadow-[0_4px_14px_rgba(17,17,17,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D9541E]/50"
+        >
+          <span>{project.actionLabel}</span>
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#111111]/8 bg-[#F3EEE3] group-hover:bg-[#D9541E]/15">
+            <Eye className="h-3.5 w-3.5 text-[#111111]" />
+          </span>
+        </button>
+      )}
+
+      <button
+        type="button"
+        onClick={() => onInspect(project)}
+        className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg px-3 py-2 font-mono text-[11px] font-medium text-[#5C554C] transition-colors hover:text-[#D9541E]"
+      >
+        <Eye className="h-3.5 w-3.5" />
+        <span>Inspect UI</span>
+      </button>
+    </div>
+  );
 
   return (
     <motion.article
@@ -385,15 +426,26 @@ function ProjectBentoRow({
         ease: [0.22, 1, 0.36, 1],
       }}
       className={cn(
-        "grid grid-cols-1 gap-8 rounded-[24px] border bg-[#FAF7F2] p-6 shadow-[0_8px_30px_rgba(17,17,17,0.03)] transition-all duration-300 sm:p-8 lg:grid-cols-12 lg:items-stretch lg:gap-8 lg:p-10",
+        "grid grid-cols-1 gap-6 rounded-[20px] border bg-[#FAF7F2] p-4 shadow-[0_8px_30px_rgba(17,17,17,0.03)] transition-all duration-300 sm:rounded-[24px] sm:p-8 lg:grid-cols-12 lg:items-stretch lg:gap-8 lg:p-10",
         isFocused
           ? "border-[#D9541E] ring-2 ring-[#D9541E]/25 shadow-[0_18px_46px_rgba(217,84,30,0.16)]"
           : "border-[#111111]/10"
       )}
     >
-      {/* Left Column: Tags, Title, Summary, Year, Action CTA */}
+      {/* Left Column: Tags, Title, Summary, Year, Desktop Action CTA */}
       <div className="flex flex-col justify-between lg:col-span-4">
         <div>
+          {/* Mobile & Tablet Top Summary Bar (< lg) */}
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#111111]/8 pb-2.5 lg:hidden">
+            <span className="font-mono text-[10.5px] font-semibold tracking-[0.14em] text-[#5C554C] uppercase">
+              ENTRY // {project.number}
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#111111]/12 bg-white px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#111111]">
+              <span className="text-[#D9541E]">{project.metric}</span>
+              <span className="text-[#5C554C]/70">· {project.metricCaption}</span>
+            </span>
+          </div>
+
           <div className="flex flex-wrap items-center gap-1.5">
             {project.tags.map((tag) => (
               <span
@@ -405,64 +457,32 @@ function ProjectBentoRow({
             ))}
           </div>
 
-          <h3 className="mt-4 text-2xl font-semibold tracking-tight text-[#111111] sm:text-[1.65rem]">
+          <h3 className="mt-4 text-xl font-semibold tracking-tight text-[#111111] sm:text-[1.65rem]">
             {project.title}
           </h3>
 
-          <p className="mt-3 text-sm leading-relaxed text-[#5C554C]">
+          <p className="mt-2.5 text-sm leading-relaxed text-[#5C554C]">
             {project.summary}
           </p>
 
-          <div className="mt-4 font-mono text-[11px] font-medium tracking-wider text-[#5C554C]/80 uppercase">
+          <div className="mt-3.5 font-mono text-[11px] font-medium tracking-wider text-[#5C554C]/80 uppercase">
             {project.year}
           </div>
         </div>
 
-        <div className="mt-7 flex flex-wrap items-center gap-3">
-          {externalHref ? (
-            <ArchitecturalButton
-              href={externalHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="light"
-              arrow="up-right"
-            >
-              {project.actionLabel}
-            </ArchitecturalButton>
-          ) : (
-            <button
-              type="button"
-              onClick={() => onInspect(project)}
-              className="group inline-flex cursor-pointer items-center gap-3 rounded-xl border border-[#111111]/12 bg-[#FFFFFF] p-1.5 pl-4 text-sm font-semibold tracking-tight text-[#111111] shadow-[0_4px_14px_rgba(17,17,17,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D9541E]/50"
-            >
-              <span>{project.actionLabel}</span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#111111]/8 bg-[#F3EEE3] group-hover:bg-[#D9541E]/15">
-                <Eye className="h-3.5 w-3.5 text-[#111111]" />
-              </span>
-            </button>
-          )}
-
-          <button
-            type="button"
-            onClick={() => onInspect(project)}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-2 font-mono text-[11px] font-medium text-[#5C554C] transition-colors hover:text-[#D9541E]"
-          >
-            <Eye className="h-3.5 w-3.5" />
-            <span>Inspect UI</span>
-          </button>
-        </div>
+        <div className="mt-7 hidden lg:block">{renderActions()}</div>
       </div>
 
-      {/* Middle Column: Big Bold Metric & Short Caption */}
-      <div className="flex flex-col justify-between border-y border-[#111111]/8 py-5 lg:col-span-3 lg:border-x lg:border-y-0 lg:px-7 lg:py-0">
+      {/* Middle Column (Desktop Bento Metric) */}
+      <div className="hidden flex-col justify-between border-x border-[#111111]/8 px-7 py-0 lg:col-span-3 lg:flex">
         <div className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#5C554C]/70 uppercase">
           ENTRY // {project.number}
         </div>
-        <div className="my-4 lg:my-0">
-          <div className="text-4xl font-semibold tracking-[-0.04em] text-[#111111] sm:text-5xl">
+        <div>
+          <div className="text-5xl font-semibold tracking-[-0.04em] text-[#111111]">
             {project.metric}
           </div>
-          <p className="mt-2 text-xs font-medium text-[#5C554C] sm:text-sm">
+          <p className="mt-2 text-sm font-medium text-[#5C554C]">
             {project.metricCaption}
           </p>
         </div>
@@ -471,7 +491,7 @@ function ProjectBentoRow({
         </div>
       </div>
 
-      {/* Right Column: Interactive 3D Tilt Preview Container */}
+      {/* Right Column: Interactive Preview Container */}
       <div className="lg:col-span-5">
         <motion.button
           type="button"
@@ -479,11 +499,11 @@ function ProjectBentoRow({
           onMouseMove={handleFrameMove}
           onMouseLeave={handleFrameLeave}
           style={
-            reduce
+            !enableTilt
               ? undefined
               : { rotateX, rotateY, transformPerspective: 950 }
           }
-          className="group relative block h-full min-h-[250px] w-full cursor-pointer overflow-hidden rounded-2xl border border-[#111111]/12 bg-white text-left shadow-[0_12px_28px_rgba(17,17,17,0.06)] transition-all duration-300 hover:border-[#D9541E]/55 hover:shadow-[0_20px_44px_rgba(217,84,30,0.16)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9541E]"
+          className="group relative block h-full min-h-[220px] w-full cursor-pointer overflow-hidden rounded-2xl border border-[#111111]/12 bg-white text-left shadow-[0_12px_28px_rgba(17,17,17,0.06)] transition-all duration-300 hover:border-[#D9541E]/55 hover:shadow-[0_20px_44px_rgba(217,84,30,0.16)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9541E] sm:min-h-[250px]"
         >
           <div className="h-full transition-transform duration-300 group-hover:scale-[1.02]">
             <ProjectUiPreview projectId={project.id} />
@@ -494,6 +514,11 @@ function ProjectBentoRow({
             Inspect
           </span>
         </motion.button>
+      </div>
+
+      {/* Mobile & Tablet Bottom Action Row (< lg) */}
+      <div className="border-t border-[#111111]/8 pt-4 lg:hidden">
+        {renderActions()}
       </div>
     </motion.article>
   );
@@ -538,16 +563,16 @@ function ProjectLightboxModal({
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ type: "spring", stiffness: 360, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-3xl overflow-hidden rounded-[24px] border border-[#111111]/15 bg-[#FAF7F2] p-6 shadow-[0_32px_90px_rgba(0,0,0,0.45)] sm:p-8"
+            className="max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-[20px] border border-[#111111]/15 bg-[#FAF7F2] p-4 shadow-[0_32px_90px_rgba(0,0,0,0.45)] sm:rounded-[24px] sm:p-8"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#111111]/10 pb-4">
-              <div>
+            <div className="sticky top-0 z-20 -mx-4 -mt-4 mb-4 flex items-start justify-between gap-4 border-b border-[#111111]/10 bg-[#FAF7F2]/95 px-4 pb-3 pt-4 backdrop-blur-sm sm:static sm:mx-0 sm:mt-0 sm:mb-0 sm:bg-transparent sm:px-0 sm:pb-4 sm:pt-0 sm:backdrop-blur-none">
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#D9541E]">
                   <span>PROJECT {project.number}</span>
                   <span className="text-[#5C554C]/40">/</span>
                   <span className="text-[#5C554C]">{project.year}</span>
                 </div>
-                <h3 className="mt-1 text-2xl font-bold tracking-tight text-[#111111]">
+                <h3 className="mt-1 text-xl font-bold tracking-tight text-[#111111] sm:text-2xl">
                   {project.title}
                 </h3>
               </div>
@@ -556,7 +581,7 @@ function ProjectLightboxModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close preview modal"
-                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#111111]/12 bg-white text-[#111111] transition-colors hover:border-[#D9541E] hover:text-[#D9541E]"
+                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#111111]/12 bg-white text-[#111111] transition-colors hover:border-[#D9541E] hover:text-[#D9541E]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -636,15 +661,15 @@ export function ProjectsSection({
     <section
       id="projects"
       aria-label="Selected projects"
-      className="bg-[#F3EEE3] py-20 sm:py-28"
+      className="overflow-x-clip bg-[#F3EEE3] py-16 sm:py-28"
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
-        <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12">
+        <div className="mb-10 flex flex-col justify-between gap-4 sm:mb-12 sm:flex-row sm:items-end">
           <div>
             <div className="font-mono text-xs font-semibold tracking-[0.16em] text-[#5C554C] uppercase">
               02 PROJECTS
             </div>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[#111111] sm:text-5xl">
+            <h2 className="mt-3 text-[clamp(1.85rem,6.5vw,3rem)] font-semibold tracking-[-0.03em] text-[#111111]">
               Selected work
             </h2>
           </div>

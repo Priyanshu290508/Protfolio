@@ -8,7 +8,7 @@ import {
 } from "motion/react";
 import { JOURNEY_MILESTONES, MARQUEE_BADGES } from "@/data/portfolio";
 import { ArchitecturalButton } from "@/components/ui/architectural-chrome";
-import { cn } from "@/lib/utils";
+import { cn, useCanHover } from "@/lib/utils";
 
 function FemalePortraitFallback() {
   return (
@@ -57,6 +57,8 @@ export function JourneySection({
   onNavigate: (id: string) => void;
 }) {
   const reduce = useReducedMotion();
+  const canHover = useCanHover();
+  const enableTilt = canHover && !reduce;
   const [hovered, setHovered] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
   const [activeMilestoneId, setActiveMilestoneId] = useState<string>(
@@ -71,7 +73,7 @@ export function JourneySection({
   const rotateY = useTransform(smoothX, [-0.5, 0.5], [-5, 5]);
 
   const handlePortraitMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (reduce) return;
+    if (!enableTilt) return;
     const rect = e.currentTarget.getBoundingClientRect();
     rawX.set((e.clientX - rect.left) / rect.width - 0.5);
     rawY.set((e.clientY - rect.top) / rect.height - 0.5);
@@ -87,15 +89,15 @@ export function JourneySection({
     <section
       id="journey"
       aria-label="Journey and beyond code"
-      className="bg-[#F3EEE3] pb-28 pt-20 sm:pb-32 sm:pt-28"
+      className="overflow-x-clip bg-[#F3EEE3] pb-28 pt-16 sm:pb-32 sm:pt-24 lg:pt-28"
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12">
         <div className="mb-8 font-mono text-xs font-semibold tracking-[0.16em] text-[#5C554C] uppercase">
           05 JOURNEY &amp; BEYOND CODE
         </div>
 
         {/* 2-Column Editorial Layout */}
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left Column: Headline, Interactive 4-Milestone Timeline & CTA */}
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 18 }}
@@ -104,7 +106,7 @@ export function JourneySection({
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6"
           >
-            <h2 className="text-3xl font-semibold leading-[1.15] tracking-[-0.03em] text-[#111111] sm:text-4xl lg:text-[2.75rem]">
+            <h2 className="text-[clamp(1.75rem,6.5vw,2.75rem)] font-semibold leading-[1.15] tracking-[-0.03em] text-[#111111]">
               Hackathons, first principles, and{" "}
               <span className="text-[#D9541E]">building in public.*</span>
             </h2>
@@ -116,10 +118,20 @@ export function JourneySection({
                 return (
                   <div
                     key={milestone.id}
-                    onMouseEnter={() => setActiveMilestoneId(milestone.id)}
+                    role="button"
+                    tabIndex={0}
+                    onMouseEnter={() =>
+                      canHover && setActiveMilestoneId(milestone.id)
+                    }
                     onClick={() => setActiveMilestoneId(milestone.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setActiveMilestoneId(milestone.id);
+                      }
+                    }}
                     className={cn(
-                      "group relative cursor-pointer py-5 pl-4 pr-2 transition-colors duration-200 sm:pl-5",
+                      "group relative min-h-[44px] cursor-pointer py-5 pl-4 pr-2 transition-colors duration-200 sm:pl-5",
                       isActive
                         ? "bg-[#FAF7F2]/80"
                         : "hover:bg-[#FAF7F2]/45"
@@ -195,45 +207,45 @@ export function JourneySection({
             className="flex justify-center lg:col-span-6 lg:justify-end"
           >
             <div
-              onMouseEnter={() => setHovered(true)}
+              onMouseEnter={() => canHover && setHovered(true)}
               onMouseMove={handlePortraitMove}
               onMouseLeave={handlePortraitLeave}
-              className="relative w-full max-w-[440px] p-3 sm:p-4"
+              className="relative mx-auto w-full max-w-[320px] px-4 py-3 sm:max-w-[380px] sm:p-4 lg:mx-0 lg:max-w-[440px]"
             >
               {/* 4 Thin Outer Curved Corner Brackets */}
               <span
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute left-0 top-0 h-7 w-7 rounded-tl-3xl border-l-[1.5px] border-t-[1.5px] transition-all duration-300",
+                  "pointer-events-none absolute left-1 top-0 h-6 w-6 rounded-tl-3xl border-l-[1.5px] border-t-[1.5px] transition-all duration-300 sm:left-0 sm:h-7 sm:w-7",
                   hovered
-                    ? "-translate-x-1.5 -translate-y-1.5 border-[#D9541E]"
+                    ? "-translate-x-1 -translate-y-1 border-[#D9541E] sm:-translate-x-1.5 sm:-translate-y-1.5"
                     : "border-[#111111]/45"
                 )}
               />
               <span
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute right-0 top-0 h-7 w-7 rounded-tr-3xl border-r-[1.5px] border-t-[1.5px] transition-all duration-300",
+                  "pointer-events-none absolute right-1 top-0 h-6 w-6 rounded-tr-3xl border-r-[1.5px] border-t-[1.5px] transition-all duration-300 sm:right-0 sm:h-7 sm:w-7",
                   hovered
-                    ? "translate-x-1.5 -translate-y-1.5 border-[#D9541E]"
+                    ? "translate-x-1 -translate-y-1 border-[#D9541E] sm:translate-x-1.5 sm:-translate-y-1.5"
                     : "border-[#111111]/45"
                 )}
               />
               <span
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute bottom-0 left-0 h-7 w-7 rounded-bl-3xl border-b-[1.5px] border-l-[1.5px] transition-all duration-300",
+                  "pointer-events-none absolute bottom-0 left-1 h-6 w-6 rounded-bl-3xl border-b-[1.5px] border-l-[1.5px] transition-all duration-300 sm:left-0 sm:h-7 sm:w-7",
                   hovered
-                    ? "-translate-x-1.5 translate-y-1.5 border-[#D9541E]"
+                    ? "-translate-x-1 translate-y-1 border-[#D9541E] sm:-translate-x-1.5 sm:translate-y-1.5"
                     : "border-[#111111]/45"
                 )}
               />
               <span
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute bottom-0 right-0 h-7 w-7 rounded-br-3xl border-b-[1.5px] border-r-[1.5px] transition-all duration-300",
+                  "pointer-events-none absolute bottom-0 right-1 h-6 w-6 rounded-br-3xl border-b-[1.5px] border-r-[1.5px] transition-all duration-300 sm:right-0 sm:h-7 sm:w-7",
                   hovered
-                    ? "translate-x-1.5 translate-y-1.5 border-[#D9541E]"
+                    ? "translate-x-1 translate-y-1 border-[#D9541E] sm:translate-x-1.5 sm:translate-y-1.5"
                     : "border-[#111111]/45"
                 )}
               />
@@ -241,7 +253,7 @@ export function JourneySection({
               {/* Portrait Card with 3D Tilt + Bottom-Left Floating Availability Pill */}
               <motion.div
                 style={
-                  reduce
+                  !enableTilt
                     ? undefined
                     : { rotateX, rotateY, transformPerspective: 950 }
                 }

@@ -69,13 +69,22 @@
     background-color: var(--brand-cream);
     color: var(--brand-ink);
     font-family: var(--font-sans);
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   ::selection {
     background-color: rgba(217, 84, 30, 0.24);
     color: #111111;
   }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Architectural 96px grid hairlines for light & dark bands */
@@ -222,7 +231,7 @@
 .nb-greeting-intro {
   position: relative;
   display: inline-block;
-  font-size: clamp(1.5rem, 1rem + 1.8vw, 2.5rem);
+  font-size: clamp(1.25rem, 5vw, 2.4rem);
   cursor: pointer;
 }
 
@@ -384,7 +393,7 @@
   margin-left: var(--nb-pop-shift, 0px);
   display: block;
   width: max-content;
-  max-width: 17.5rem;
+  max-width: min(17.5rem, calc(100vw - 24px));
   padding: 12px 16px 13px;
   border: 1px solid rgb(31 27 22 / 0.14);
   border-radius: 3px;

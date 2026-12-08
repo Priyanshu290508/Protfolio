@@ -321,8 +321,8 @@ function NotebookSectionHeader({
 
   return (
     <div className="nb-nav nb-gutter relative z-20">
-      <div className="nb-nav-row flex items-center justify-between gap-4 sm:gap-6">
-        <span>
+      <div className="nb-nav-row flex items-center justify-between gap-2 sm:gap-6">
+        <span className="min-w-0">
           {docked && (
             <motion.a
               layoutId="nb-greeting-section"
@@ -334,7 +334,7 @@ function NotebookSectionHeader({
               transition={{
                 layout: { duration: TIMING.dock, ease: EASE_IN_OUT },
               }}
-              className="nb-greeting inline-block font-normal tracking-tight text-nb-ink hover:opacity-80"
+              className="nb-greeting inline-flex min-h-[44px] items-center text-[13px] font-normal tracking-tight text-nb-ink hover:opacity-80 sm:text-base"
             >
               {GREETING_TEXT}
             </motion.a>
@@ -356,7 +356,7 @@ function NotebookSectionHeader({
         >
           <ul
             ref={listRef}
-            className="flex items-center gap-4 sm:gap-8 lg:gap-10"
+            className="flex items-center gap-2.5 text-[12px] sm:gap-8 sm:text-base lg:gap-10"
           >
             {NOTEBOOK_NAV_ITEMS.map((link) => {
               const shortcut = link.shortcut.toLowerCase();
@@ -381,7 +381,7 @@ function NotebookSectionHeader({
                       e.preventDefault();
                       onNavigate(link.id);
                     }}
-                    className="nb-nav-link text-nb-ink"
+                    className="nb-nav-link inline-flex min-h-[44px] items-center text-nb-ink"
                   >
                     {link.label}
                     <span aria-hidden="true" className="nb-key hidden sm:inline">
@@ -823,7 +823,7 @@ export function NotebookIntroSection({
         aria-label="Notebook Introduction"
         style={dialVars}
         data-docked={docked ? "" : undefined}
-        className="nb-root nb-paper-surface relative isolate flex min-h-dvh w-full flex-col overflow-clip border-y border-nb-ink/10 text-nb-ink antialiased lg:min-h-[680px]"
+        className="nb-root nb-paper-surface relative isolate flex min-h-dvh w-full flex-col overflow-x-clip border-y border-nb-ink/10 text-nb-ink antialiased lg:min-h-[680px]"
       >
         {/* Scoped warm paper fractal grain overlay (isolated to Section 2) */}
         <div
@@ -854,7 +854,7 @@ export function NotebookIntroSection({
                 type="button"
                 onClick={handleReplay}
                 className={cn(
-                  "inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] border border-nb-line/70 bg-nb-card/85 px-2 py-0.5 text-[10.5px] font-bold tracking-[0.12em] text-nb-label uppercase transition-all duration-300 hover:border-nb-ink/60 hover:text-nb-ink",
+                  "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[2px] border border-nb-line/70 bg-nb-card/85 px-2.5 py-1 text-[10.5px] font-bold tracking-[0.12em] text-nb-label uppercase transition-all duration-300 hover:border-nb-ink/60 hover:text-nb-ink",
                   docked
                     ? "opacity-75 hover:opacity-100"
                     : "pointer-events-none opacity-0"
@@ -968,7 +968,7 @@ export function NotebookIntroSection({
 
               {/* 5: Avatar Stack + Vertical Rule + Pulsing Availability Dot */}
               <div
-                className="nb-enter mt-8 flex flex-wrap items-center gap-5"
+                className="nb-enter mt-8 flex flex-wrap items-center gap-4 sm:gap-5"
                 style={order(5)}
               >
                 <AvatarStack />
@@ -977,6 +977,36 @@ export function NotebookIntroSection({
                   <span aria-hidden="true" className="nb-live" />
                   Available for internships &amp; collabs
                 </p>
+              </div>
+
+              {/* Mobile & Tablet Framed Girl Sketch + Tilted Red Rubber Stamp (< lg) */}
+              <div
+                className="nb-enter mt-10 flex flex-col items-center lg:hidden"
+                style={order(5)}
+              >
+                <div className="relative flex w-full max-w-[300px] items-center justify-center px-2 py-2 sm:max-w-[340px]">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-3 flex items-center justify-center"
+                  >
+                    <PencilGrid className="size-full" />
+                  </div>
+                  <img
+                    src="/girl-sketch.png"
+                    alt="Graphite pencil sketch of Priyanshu, an Indian female software developer with glasses, headphones, and a laptop"
+                    decoding="async"
+                    draggable={false}
+                    className="nb-sketch-still relative z-10 max-h-[260px] w-auto object-contain sm:max-h-[300px]"
+                  />
+                  <div className="absolute -right-2 bottom-1 z-20 origin-bottom-right scale-[0.72] sm:scale-[0.82]">
+                    <CustomRubberStamp
+                      show={docked}
+                      settled={sketchIntroDone}
+                      delay={TIMING.stamp + 0.6}
+                      rotate={-10}
+                    />
+                  </div>
+                </div>
               </div>
               </div>
             </div>

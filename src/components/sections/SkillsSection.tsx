@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { CAPABILITIES, SKILL_LIST, type CapabilityItem } from "@/data/portfolio";
-import { cn } from "@/lib/utils";
+import { cn, useCanHover } from "@/lib/utils";
 
 function CapabilityVisual({
   type,
@@ -120,6 +120,7 @@ function CapabilityVisual({
 
 export function SkillsSection() {
   const reduce = useReducedMotion();
+  const canHover = useCanHover();
   const [hoveredCapabilityId, setHoveredCapabilityId] = useState<string | null>(
     null
   );
@@ -129,20 +130,20 @@ export function SkillsSection() {
     <section
       id="skills"
       aria-label="Skills and capabilities"
-      className="bg-[#F3EEE3] py-20 sm:py-28"
+      className="overflow-x-clip bg-[#F3EEE3] py-16 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12">
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-12"
+          className="mb-10 sm:mb-12"
         >
           <div className="font-mono text-xs font-semibold tracking-[0.16em] text-[#5C554C] uppercase">
             04 SKILLS
           </div>
-          <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[#111111] sm:text-5xl">
+          <h2 className="mt-3 text-[clamp(1.75rem,6.5vw,3rem)] font-semibold tracking-[-0.03em] text-[#111111]">
             One developer, the full stack
           </h2>
         </motion.div>
@@ -163,16 +164,21 @@ export function SkillsSection() {
                     delay: reduce ? 0 : idx * 0.08,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  onMouseEnter={() => setHoveredCapabilityId(cap.id)}
-                  onMouseLeave={() => setHoveredCapabilityId(null)}
+                  onMouseEnter={() => canHover && setHoveredCapabilityId(cap.id)}
+                  onMouseLeave={() => canHover && setHoveredCapabilityId(null)}
+                  onClick={() =>
+                    setHoveredCapabilityId((prev) =>
+                      prev === cap.id ? null : cap.id
+                    )
+                  }
                   className={cn(
-                    "grid grid-cols-1 gap-5 rounded-[24px] border bg-[#FAF7F2] p-4 transition-all duration-200 sm:grid-cols-12 sm:items-center sm:p-5",
+                    "grid grid-cols-1 gap-4 rounded-[20px] border bg-[#FAF7F2] p-4 transition-all duration-200 sm:grid-cols-12 sm:items-center sm:gap-5 sm:rounded-[24px] sm:p-5",
                     isHighlighted
                       ? "-translate-y-0.5 border-[#D9541E]/65 shadow-[0_18px_42px_rgba(217,84,30,0.14)]"
                       : "border-[#111111]/10 shadow-[0_6px_22px_rgba(17,17,17,0.03)]"
                   )}
                 >
-                  <div className="aspect-square w-full overflow-hidden rounded-2xl border border-[#111111]/10 sm:col-span-5">
+                  <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#111111]/10 sm:col-span-5 sm:aspect-square">
                     <CapabilityVisual
                       type={cap.visualType}
                       highlighted={isHighlighted}
@@ -198,10 +204,10 @@ export function SkillsSection() {
             })}
           </div>
 
-          {/* Right Column: Sticky Ruled Vertical Skill List */}
-          <div className="lg:sticky lg:top-20 lg:col-span-5">
-            <div className="overflow-hidden rounded-[24px] border border-[#111111]/10 bg-[#FAF7F2] shadow-[0_8px_28px_rgba(17,17,17,0.03)]">
-              <div className="flex items-center justify-between border-b border-[#111111]/10 px-5 py-3.5 font-mono text-[11px] font-semibold tracking-wider text-[#5C554C] uppercase">
+          {/* Right Column: Sticky only on Desktop (lg+) so mobile never overlaps */}
+          <div className="lg:sticky lg:top-24 lg:col-span-5">
+            <div className="overflow-hidden rounded-[20px] border border-[#111111]/10 bg-[#FAF7F2] shadow-[0_8px_28px_rgba(17,17,17,0.03)] sm:rounded-[24px]">
+              <div className="flex items-center justify-between border-b border-[#111111]/10 px-4 py-3.5 font-mono text-[11px] font-semibold tracking-wider text-[#5C554C] uppercase sm:px-5">
                 <span>TECHNICAL STACK</span>
                 <span>{SKILL_LIST.length} ITEMS</span>
               </div>
@@ -214,17 +220,31 @@ export function SkillsSection() {
 
                   return (
                     <li key={skill.name}>
-                      <div
+                      <button
+                        type="button"
                         onMouseEnter={() => {
+                          if (!canHover) return;
                           setHoveredSkillName(skill.name);
                           setHoveredCapabilityId(skill.capabilityId);
                         }}
                         onMouseLeave={() => {
+                          if (!canHover) return;
                           setHoveredSkillName(null);
                           setHoveredCapabilityId(null);
                         }}
+                        onClick={() => {
+                          setHoveredSkillName((prev) =>
+                            prev === skill.name ? null : skill.name
+                          );
+                          setHoveredCapabilityId((prev) =>
+                            prev === skill.capabilityId &&
+                            hoveredSkillName === skill.name
+                              ? null
+                              : skill.capabilityId
+                          );
+                        }}
                         className={cn(
-                          "flex cursor-default items-center justify-between px-5 py-3.5 text-sm font-medium transition-colors duration-150",
+                          "flex min-h-[48px] w-full cursor-pointer items-center justify-between px-4 py-3 text-left text-sm font-medium transition-colors duration-150 sm:px-5 sm:py-3.5",
                           isLinked
                             ? "bg-[#F3EEE3] text-[#111111]"
                             : "text-[#5C554C] hover:text-[#111111]"
@@ -247,7 +267,7 @@ export function SkillsSection() {
                               : "scale-75 bg-[#111111]/12"
                           )}
                         />
-                      </div>
+                      </button>
                     </li>
                   );
                 })}

@@ -8,7 +8,7 @@ import {
   useTransform,
 } from "motion/react";
 import { HOW_I_WORK_QUADRANTS } from "@/data/portfolio";
-import { cn } from "@/lib/utils";
+import { cn, useCanHover } from "@/lib/utils";
 
 /* ---------------------------------------------------------------------------------------------------------------
  * Central Interactive 3D Isometric Stacked Wireframe SVG
@@ -18,12 +18,15 @@ import { cn } from "@/lib/utils";
 function IsometricStackWireframe({
   activeLayer,
   sectionRef,
+  canHover,
 }: {
   activeLayer: number;
   sectionRef: React.RefObject<HTMLElement | null>;
+  canHover: boolean;
 }) {
   const reduce = useReducedMotion();
   const [hovered, setHovered] = useState(false);
+  const enableTilt = canHover && !reduce;
 
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
@@ -41,7 +44,7 @@ function IsometricStackWireframe({
   const bottomLayerDrop = useTransform(scrollYProgress, [0.15, 0.85], [10, 32]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (reduce) return;
+    if (!enableTilt) return;
     const rect = e.currentTarget.getBoundingClientRect();
     rawX.set((e.clientX - rect.left) / rect.width - 0.5);
     rawY.set((e.clientY - rect.top) / rect.height - 0.5);
@@ -55,23 +58,23 @@ function IsometricStackWireframe({
 
   return (
     <div
-      onMouseEnter={() => setHovered(true)}
+      onMouseEnter={() => canHover && setHovered(true)}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative flex h-[320px] w-full items-center justify-center sm:h-[380px] lg:h-[430px]"
+      className="relative flex h-[240px] w-full max-w-[260px] items-center justify-center sm:h-[290px] lg:h-[430px] lg:max-w-[300px]"
     >
       {/* Outer delicate architectural bracket frame */}
       <div
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute inset-4 rounded-3xl border transition-colors duration-300",
+          "pointer-events-none absolute inset-3 rounded-3xl border transition-colors duration-300 sm:inset-4",
           hovered ? "border-[#D9541E]/35" : "border-[#F3EEE3]/10"
         )}
       />
 
       <motion.div
         style={
-          reduce
+          !enableTilt
             ? undefined
             : {
                 rotateX,
@@ -79,7 +82,7 @@ function IsometricStackWireframe({
                 transformPerspective: 900,
               }
         }
-        className="relative flex h-full w-full max-w-[300px] items-center justify-center"
+        className="relative flex h-full w-full items-center justify-center"
       >
         <svg
           viewBox="0 0 280 340"
@@ -218,6 +221,7 @@ function IsometricStackWireframe({
 export function HowIWorkSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
+  const canHover = useCanHover();
   const [activeId, setActiveId] = useState<string>(HOW_I_WORK_QUADRANTS[1].id);
 
   const activeQuadrant =
@@ -227,24 +231,35 @@ export function HowIWorkSection() {
   const leftQuadrants = [HOW_I_WORK_QUADRANTS[0], HOW_I_WORK_QUADRANTS[2]];
   const rightQuadrants = [HOW_I_WORK_QUADRANTS[1], HOW_I_WORK_QUADRANTS[3]];
 
-  const renderQuadrant = (item: (typeof HOW_I_WORK_QUADRANTS)[number]) => {
+  const renderQuadrant = (
+    item: (typeof HOW_I_WORK_QUADRANTS)[number],
+    layoutGroupPrefix: string
+  ) => {
     const isActive = activeId === item.id;
     return (
       <div
-        key={item.id}
-        onMouseEnter={() => setActiveId(item.id)}
+        key={`${layoutGroupPrefix}-${item.id}`}
+        role="button"
+        tabIndex={0}
+        onMouseEnter={() => canHover && setActiveId(item.id)}
         onClick={() => setActiveId(item.id)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setActiveId(item.id);
+          }
+        }}
         className={cn(
-          "relative cursor-pointer p-6 transition-colors duration-200 sm:p-8",
+          "relative min-h-[44px] cursor-pointer p-5 transition-colors duration-200 sm:p-8",
           isActive ? "bg-[#1A1A1A]/75" : "hover:bg-[#1A1A1A]/40"
         )}
       >
         {/* Active Burnt Orange vertical accent bar */}
         {isActive && (
           <motion.span
-            layoutId="how-active-bar"
+            layoutId={`how-active-bar-${layoutGroupPrefix}`}
             transition={{ type: "spring", stiffness: 380, damping: 30 }}
-            className="absolute bottom-6 left-0 top-6 w-[3px] rounded-full bg-[#D9541E]"
+            className="absolute bottom-5 left-0 top-5 w-[3px] rounded-full bg-[#D9541E] sm:bottom-6 sm:top-6"
           />
         )}
 
@@ -259,10 +274,10 @@ export function HowIWorkSection() {
           </span>
         </div>
 
-        <h3 className="text-xl font-semibold tracking-tight text-[#F3EEE3]">
+        <h3 className="text-lg font-semibold tracking-tight text-[#F3EEE3] sm:text-xl">
           {item.title}
         </h3>
-        <p className="mt-3 text-sm leading-relaxed text-[#9C968D]">
+        <p className="mt-2.5 text-sm leading-relaxed text-[#9C968D]">
           {item.description}
         </p>
       </div>
@@ -274,24 +289,24 @@ export function HowIWorkSection() {
       id="how-i-work"
       ref={sectionRef}
       aria-label="How I work"
-      className="bg-[#F3EEE3] px-2 py-4 sm:px-4"
+      className="overflow-x-clip bg-[#F3EEE3] px-2 py-4 sm:px-4"
     >
-      <div className="arch-grid-dark relative mx-auto max-w-[1440px] overflow-hidden rounded-[28px] border border-[#F3EEE3]/10 bg-[#111111] px-4 py-16 text-[#F3EEE3] sm:px-8 sm:py-24 lg:px-12">
+      <div className="arch-grid-dark relative mx-auto max-w-[1440px] overflow-hidden rounded-[20px] border border-[#F3EEE3]/10 bg-[#111111] px-4 py-12 text-[#F3EEE3] sm:rounded-[28px] sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         {/* Corner & Grid Crosshairs */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
         >
-          <span className="absolute left-6 top-6 font-mono text-xs text-[#F3EEE3]/25">
+          <span className="absolute left-4 top-4 font-mono text-xs text-[#F3EEE3]/25 sm:left-6 sm:top-6">
             +
           </span>
-          <span className="absolute right-6 top-6 font-mono text-xs text-[#F3EEE3]/25">
+          <span className="absolute right-4 top-4 font-mono text-xs text-[#F3EEE3]/25 sm:right-6 sm:top-6">
             +
           </span>
-          <span className="absolute bottom-6 left-6 font-mono text-xs text-[#F3EEE3]/25">
+          <span className="absolute bottom-4 left-4 font-mono text-xs text-[#F3EEE3]/25 sm:bottom-6 sm:left-6">
             +
           </span>
-          <span className="absolute bottom-6 right-6 font-mono text-xs text-[#F3EEE3]/25">
+          <span className="absolute bottom-4 right-4 font-mono text-xs text-[#F3EEE3]/25 sm:bottom-6 sm:right-6">
             +
           </span>
         </div>
@@ -305,26 +320,41 @@ export function HowIWorkSection() {
           <div className="font-mono text-xs font-semibold tracking-[0.16em] text-[#9C968D] uppercase">
             03 HOW I WORK
           </div>
-          <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-[-0.03em] text-[#F3EEE3] sm:text-5xl">
+          <h2 className="mt-3 max-w-2xl text-[clamp(1.75rem,6.5vw,3rem)] font-semibold tracking-[-0.03em] text-[#F3EEE3]">
             How I build from zero to live URL
           </h2>
         </motion.div>
 
-        {/* 4 Bordered Quadrants flanking the Central Interactive 3D Isometric Stack */}
-        <div className="mt-12 grid grid-cols-1 divide-y divide-[#F3EEE3]/10 border border-[#F3EEE3]/12 bg-[#111111]/65 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+        {/* Mobile & Tablet Stacked Layout (< lg): 3D Wireframe on top, 1-col / 2-col quadrants below */}
+        <div className="mt-8 border border-[#F3EEE3]/12 bg-[#111111]/65 lg:hidden">
+          <div className="flex items-center justify-center border-b border-[#F3EEE3]/10 p-6">
+            <IsometricStackWireframe
+              activeLayer={activeQuadrant.layerIndex}
+              sectionRef={sectionRef}
+              canHover={canHover}
+            />
+          </div>
+          <div className="grid grid-cols-1 divide-y divide-[#F3EEE3]/10 sm:grid-cols-2 sm:divide-x">
+            {HOW_I_WORK_QUADRANTS.map((item) => renderQuadrant(item, "mobile"))}
+          </div>
+        </div>
+
+        {/* Desktop 3-Column Layout (lg+): Left Quadrants | Center Isometric Stack | Right Quadrants */}
+        <div className="mt-12 hidden border border-[#F3EEE3]/12 bg-[#111111]/65 lg:grid lg:grid-cols-12 lg:divide-x lg:divide-[#F3EEE3]/10">
           <div className="divide-y divide-[#F3EEE3]/10 lg:col-span-4">
-            {leftQuadrants.map(renderQuadrant)}
+            {leftQuadrants.map((item) => renderQuadrant(item, "desktop"))}
           </div>
 
           <div className="flex items-center justify-center p-4 lg:col-span-4">
             <IsometricStackWireframe
               activeLayer={activeQuadrant.layerIndex}
               sectionRef={sectionRef}
+              canHover={canHover}
             />
           </div>
 
           <div className="divide-y divide-[#F3EEE3]/10 lg:col-span-4">
-            {rightQuadrants.map(renderQuadrant)}
+            {rightQuadrants.map((item) => renderQuadrant(item, "desktop"))}
           </div>
         </div>
       </div>
