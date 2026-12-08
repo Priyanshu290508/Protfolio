@@ -509,6 +509,7 @@
 .nb-link {
   position: relative;
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
   gap: 0.4em;
   padding-block: 0.55em;

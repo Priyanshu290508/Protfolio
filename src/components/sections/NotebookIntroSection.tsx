@@ -972,7 +972,10 @@ export function NotebookIntroSection({
                 style={order(5)}
               >
                 <AvatarStack />
-                <span aria-hidden="true" className="h-7 w-px bg-nb-rule" />
+                <span
+                  aria-hidden="true"
+                  className="hidden h-7 w-px bg-nb-rule sm:inline-block"
+                />
                 <p className="flex items-center gap-3 text-sm text-nb-muted">
                   <span aria-hidden="true" className="nb-live" />
                   Available for internships &amp; collabs
