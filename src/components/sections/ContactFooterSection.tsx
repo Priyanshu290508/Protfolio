@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { Mail } from "lucide-react";
 import { CONTACT_INFO } from "@/data/portfolio";
 import {
   BrandSquircle,
@@ -152,12 +152,17 @@ export function ContactFooterSection() {
                 href={`mailto:${CONTACT_INFO.email}`}
                 className="group flex items-center justify-between gap-4 rounded-2xl border border-[#F3EEE3]/12 bg-[#1A1A1A] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D9541E]/65 hover:bg-[#202020]"
               >
-                <div className="min-w-0 pl-1">
-                  <div className="text-sm font-semibold text-[#F3EEE3] sm:text-base">
-                    Send an Email
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#F3EEE3]/16 bg-[#252525] text-[#F3EEE3] transition-colors group-hover:border-[#D9541E]/50 group-hover:text-[#D9541E]">
+                    <Mail className="h-4 w-4" />
                   </div>
-                  <div className="truncate font-mono text-xs text-[#9C968D]">
-                    {CONTACT_INFO.email}
+                  <div className="min-w-0">
+                    <div className="text-sm font-semibold text-[#F3EEE3] sm:text-base">
+                      Send an Email
+                    </div>
+                    <div className="truncate font-mono text-xs text-[#9C968D]">
+                      {CONTACT_INFO.email}
+                    </div>
                   </div>
                 </div>
 
@@ -166,19 +171,31 @@ export function ContactFooterSection() {
                 </span>
               </a>
 
-              {/* Quick LinkedIn Pill */}
-              <div className="flex justify-start pt-1 sm:justify-end">
-                <a
-                  href={CONTACT_INFO.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full border border-[#F3EEE3]/14 bg-[#1A1A1A]/90 px-4 py-2 font-mono text-[11px] font-medium text-[#9C968D] transition-colors hover:border-[#D9541E]/60 hover:text-[#F3EEE3]"
-                >
-                  <span className="text-[#D9541E]">in</span>
-                  <span className="truncate">{CONTACT_INFO.linkedinDisplay}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-              </div>
+              {/* Action Row 3: LinkedIn */}
+              <a
+                href={CONTACT_INFO.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-4 rounded-2xl border border-[#F3EEE3]/12 bg-[#1A1A1A] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D9541E]/65 hover:bg-[#202020]"
+              >
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#F3EEE3]/16 bg-[#252525] font-mono text-xs font-bold text-[#D9541E] transition-colors group-hover:border-[#D9541E]/50 group-hover:bg-[#D9541E] group-hover:text-white">
+                    in
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-sm font-semibold text-[#F3EEE3] sm:text-base">
+                      Connect on LinkedIn
+                    </div>
+                    <div className="truncate font-mono text-xs text-[#9C968D]">
+                      {CONTACT_INFO.linkedinDisplay}
+                    </div>
+                  </div>
+                </div>
+
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#F3EEE3]/10 bg-[#252525] transition-colors group-hover:bg-[#D9541E]">
+                  <DotMatrixArrow variant="up-right" tone="dark" />
+                </span>
+              </a>
             </motion.div>
           </div>
         </div>
