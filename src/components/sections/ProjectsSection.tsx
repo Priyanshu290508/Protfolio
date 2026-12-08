@@ -1,0 +1,676 @@
+import React, { useEffect } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "motion/react";
+import { ArrowUpRight, CheckCircle2, Eye, X } from "lucide-react";
+import { PORTFOLIO_PROJECTS, type ProjectItem } from "@/data/portfolio";
+import { ArchitecturalButton } from "@/components/ui/architectural-chrome";
+import { cn } from "@/lib/utils";
+
+/* ---------------------------------------------------------------------------------------------------------------
+ * Bespoke Interactive Project UI Mockups (100% Priyanshu's Real Projects)
+ * ------------------------------------------------------------------------------------------------------------- */
+
+function ProjectUiPreview({ projectId }: { projectId: string }) {
+  if (projectId === "sih-surveillance") {
+    return (
+      <div className="flex h-full flex-col justify-between bg-[#FAF7F2] p-5 text-[#111111]">
+        <div className="flex items-center justify-between border-b border-[#111111]/10 pb-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#D9541E]" />
+            <span className="truncate font-mono text-[11px] font-semibold">
+              github.com/MNGLM01/sih-surveillance
+            </span>
+          </div>
+          <span className="shrink-0 rounded-md bg-[#D9541E]/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#D9541E]">
+            SIH26187
+          </span>
+        </div>
+
+        <div className="my-4 space-y-2.5">
+          <div className="text-sm font-bold tracking-tight">
+            Automated Border Monitoring &amp; Risk Scoring
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              { name: "Perimeter Feed", sub: "Active Scan" },
+              { name: "Risk Engine", sub: "Explainable AI" },
+              { name: "Alert Pipeline", sub: "Real-Time CV" },
+            ].map((item) => (
+              <div
+                key={item.name}
+                className="rounded-xl border border-[#111111]/10 bg-white p-2.5 shadow-2xs"
+              >
+                <div className="text-[11px] font-semibold text-[#111111]">
+                  {item.name}
+                </div>
+                <div className="mt-1 font-mono text-[10px] text-[#D9541E]">
+                  {item.sub}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between rounded-xl border border-[#111111]/8 bg-white px-3.5 py-2.5 text-xs">
+          <span className="font-mono text-[11px] text-[#5C554C]">
+            Detection • Risk Score • Triage
+          </span>
+          <span className="rounded-lg bg-[#111111] px-2.5 py-1 text-[10px] font-semibold text-[#F3EEE3]">
+            Border Surveillance Ready
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  if (projectId === "schemeflow") {
+    return (
+      <div className="flex h-full flex-col justify-between bg-[#FAF7F2] p-5 text-[#111111]">
+        <div className="flex items-center justify-between border-b border-[#111111]/10 pb-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#D9541E]" />
+            <span className="truncate font-mono text-[11px] font-semibold">
+              schemeflow-frontend.onrender.com
+            </span>
+          </div>
+          <span className="shrink-0 rounded-md bg-[#D9541E]/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#D9541E]">
+            LIVE
+          </span>
+        </div>
+
+        <div className="my-4 space-y-2.5">
+          <div className="text-sm font-bold tracking-tight">
+            Government Scheme Discovery &amp; Eligibility Flow
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              { name: "Student Aid", pct: "96% match" },
+              { name: "MSME Grant", pct: "88% match" },
+              { name: "Agri Tech", pct: "82% match" },
+            ].map((item) => (
+              <div
+                key={item.name}
+                className="rounded-xl border border-[#111111]/10 bg-white p-2.5 shadow-2xs"
+              >
+                <div className="text-[11px] font-semibold text-[#111111]">
+                  {item.name}
+                </div>
+                <div className="mt-1 font-mono text-[10px] text-[#D9541E]">
+                  {item.pct}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between rounded-xl border border-[#111111]/8 bg-white px-3.5 py-2.5 text-xs">
+          <span className="font-mono text-[11px] text-[#5C554C]">
+            Filter: Age • State • Category
+          </span>
+          <span className="rounded-lg bg-[#111111] px-2.5 py-1 text-[10px] font-semibold text-[#F3EEE3]">
+            32 Schemes Ready
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  if (projectId === "balancebook") {
+    return (
+      <div className="flex h-full flex-col justify-between bg-[#FFFFFF] p-5 text-[#111111]">
+        <div className="flex items-center justify-between border-b border-[#111111]/10 pb-3">
+          <span className="font-mono text-[11px] font-semibold text-[#111111]">
+            BalanceBook // Daily Ledger
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5A9A4E]/12 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#5A9A4E]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#5A9A4E]" />
+            VERCEL LIVE
+          </span>
+        </div>
+
+        <div className="my-4 grid grid-cols-3 gap-2.5">
+          <div className="col-span-2 rounded-xl bg-[#111111] p-3.5 text-[#F3EEE3]">
+            <div className="font-mono text-[10px] text-[#9C968D]">
+              CLOSING BALANCE
+            </div>
+            <div className="mt-1 text-xl font-bold tabular-nums">
+              ₹1,24,850.00
+            </div>
+            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
+              <div className="h-full w-3/4 rounded-full bg-[#5A9A4E]" />
+            </div>
+          </div>
+          <div className="flex flex-col justify-between rounded-xl border border-[#111111]/10 bg-[#FAF7F2] p-3">
+            <div className="font-mono text-[10px] text-[#5C554C]">ENTRIES</div>
+            <div className="text-lg font-bold tabular-nums">148</div>
+            <div className="font-mono text-[10px] text-[#5A9A4E]">Reconciled</div>
+          </div>
+        </div>
+
+        <div className="space-y-1.5 font-mono text-[11px]">
+          <div className="flex items-center justify-between rounded-lg bg-[#F3EEE3]/70 px-3 py-1.5">
+            <span>Client Milestone #04</span>
+            <span className="font-semibold text-[#5A9A4E]">+₹24,000</span>
+          </div>
+          <div className="flex items-center justify-between rounded-lg bg-[#F3EEE3]/45 px-3 py-1.5">
+            <span>Cloud Hosting &amp; DNS</span>
+            <span className="font-semibold text-[#D9541E]">-₹1,450</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (projectId === "chirpdesk") {
+    return (
+      <div className="flex h-full flex-col justify-between bg-[#141414] p-5 text-[#F3EEE3]">
+        <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <div className="flex items-center gap-2 font-mono text-[11px]">
+            <span className="h-2 w-2 rounded-full bg-[#5A9A4E]" />
+            <span>Chirpdesk // WhatsApp Cloud + Gemini</span>
+          </div>
+          <span className="rounded bg-[#D9541E] px-2 py-0.5 font-mono text-[10px] font-semibold text-white">
+            FASTAPI + SUPABASE
+          </span>
+        </div>
+
+        <div className="my-4 grid grid-cols-5 gap-2.5">
+          <div className="col-span-2 space-y-1.5 rounded-xl border border-white/10 bg-[#1D1D1D] p-2.5">
+            <div className="font-mono text-[9px] text-[#9C968D]">LIVE INBOX</div>
+            {["Aarav S.", "Meera K.", "Rohan P."].map((name, i) => (
+              <div
+                key={name}
+                className={cn(
+                  "rounded-lg px-2 py-1.5 text-[10px]",
+                  i === 0
+                    ? "border border-[#D9541E]/50 bg-[#D9541E]/15 text-white"
+                    : "bg-white/5 text-[#9C968D]"
+                )}
+              >
+                {name}
+              </div>
+            ))}
+          </div>
+
+          <div className="col-span-3 flex flex-col justify-between rounded-xl border border-white/10 bg-[#1D1D1D] p-3">
+            <div className="space-y-2 text-[10.5px]">
+              <div className="w-4/5 rounded-lg bg-white/10 px-2.5 py-1.5 text-[#F3EEE3]">
+                Can I get today’s wholesale rate sheet?
+              </div>
+              <div className="ml-auto w-5/6 rounded-lg bg-[#D9541E] px-2.5 py-1.5 text-white">
+                Gemini AI: Sent updated Q4 rates + alert subscription!
+              </div>
+            </div>
+            <div className="mt-2 flex items-center justify-between border-t border-white/10 pt-2 font-mono text-[9px] text-[#9C968D]">
+              <span>Broadcast Queue: Ready</span>
+              <span className="text-[#77d98e]">Webhook 200 OK</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between font-mono text-[10px] text-[#9C968D]">
+          <span>Rate Alerts • Auto-Replies • Broadcasts</span>
+          <span className="text-[#F3EEE3]">24/7 Pipeline</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (projectId === "mega-store") {
+    return (
+      <div className="flex h-full flex-col justify-between bg-[#F3EEE3] p-5 text-[#111111]">
+        <div className="flex items-center justify-between border-b border-[#111111]/10 pb-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#D9541E]" />
+            <span className="truncate font-mono text-[11px] font-semibold">
+              megastore-flame.vercel.app
+            </span>
+          </div>
+          <span className="shrink-0 rounded-md bg-[#D9541E]/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#D9541E]">
+            LIVE
+          </span>
+        </div>
+
+        <div className="my-4 space-y-2.5">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#111111] font-mono text-[10px] font-bold text-[#F3EEE3]">
+                MS
+              </span>
+              <span className="text-sm font-bold tracking-[0.06em] uppercase">
+                MEGA STORE
+              </span>
+            </div>
+            <span className="font-mono text-[10px] font-semibold text-[#D9541E]">
+              COLLECTION 26
+            </span>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              { name: "Featured Drop", tag: "Curated" },
+              { name: "New Arrivals", tag: "24 Items" },
+              { name: "Quick Cart", tag: "Instant UI" },
+            ].map((item, idx) => (
+              <div
+                key={item.name}
+                className={cn(
+                  "rounded-xl border p-2.5 shadow-2xs",
+                  idx === 0
+                    ? "border-[#D9541E]/35 bg-[#FFFFFF]"
+                    : "border-[#111111]/10 bg-[#FAF7F2]"
+                )}
+              >
+                <div className="text-[11px] font-semibold text-[#111111]">
+                  {item.name}
+                </div>
+                <div className="mt-1 font-mono text-[10px] text-[#D9541E]">
+                  {item.tag}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between rounded-xl border border-[#111111]/10 bg-[#FAF7F2] px-3.5 py-2.5 text-xs">
+          <span className="font-mono text-[10.5px] text-[#5C554C]">
+            Browse Catalog • Responsive Storefront
+          </span>
+          <span className="rounded-lg bg-[#111111] px-2.5 py-1 text-[10px] font-semibold text-[#F3EEE3]">
+            Shop Live →
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  // Retail Inventory & PO Engine
+  return (
+    <div className="flex h-full flex-col justify-between bg-[#FAF7F2] p-5 text-[#111111]">
+      <div className="flex items-center justify-between border-b border-[#111111]/10 pb-3">
+        <span className="font-mono text-[11px] font-semibold">
+          Retail Inventory &amp; PO Engine
+        </span>
+        <span className="rounded bg-[#111111] px-2 py-0.5 font-mono text-[10px] text-[#F3EEE3]">
+          POSTGRESQL
+        </span>
+      </div>
+
+      <div className="my-4 space-y-2">
+        {[
+          { sku: "SKU-4012 • Cotton Crew", avail: "14 left", lock: "Reserved: 6" },
+          { sku: "SKU-8821 • Utility Pack", avail: "Low (3)", lock: "PO Ready" },
+        ].map((row) => (
+          <div
+            key={row.sku}
+            className="flex items-center justify-between rounded-xl border border-[#111111]/10 bg-white px-3.5 py-2.5"
+          >
+            <div>
+              <div className="text-xs font-semibold">{row.sku}</div>
+              <div className="font-mono text-[10px] text-[#5C554C]">
+                {row.avail}
+              </div>
+            </div>
+            <span className="rounded-md bg-[#D9541E]/12 px-2 py-1 font-mono text-[10px] font-semibold text-[#D9541E]">
+              {row.lock}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex items-center justify-between rounded-xl bg-[#111111] px-3.5 py-2.5 text-xs text-[#F3EEE3]">
+        <span className="font-mono text-[10.5px]">
+          Virtual Reserve Stock-Locking
+        </span>
+        <span className="rounded-md bg-[#D9541E] px-2.5 py-1 text-[10px] font-semibold text-white">
+          Send WhatsApp PO →
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+ * Bento Project Row with 3D Cursor Tilt Mockup Container
+ * ------------------------------------------------------------------------------------------------------------- */
+
+function ProjectBentoRow({
+  project,
+  index,
+  isFocused,
+  onInspect,
+}: {
+  project: ProjectItem;
+  index: number;
+  isFocused?: boolean;
+  onInspect: (project: ProjectItem) => void;
+}) {
+  const reduce = useReducedMotion();
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const smoothX = useSpring(rawX, { stiffness: 180, damping: 24 });
+  const smoothY = useSpring(rawY, { stiffness: 180, damping: 24 });
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [5, -5]);
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-5, 5]);
+
+  const handleFrameMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (reduce) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    rawX.set((e.clientX - rect.left) / rect.width - 0.5);
+    rawY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handleFrameLeave = () => {
+    rawX.set(0);
+    rawY.set(0);
+  };
+
+  const externalHref = project.liveUrl ?? project.githubUrl;
+
+  return (
+    <motion.article
+      id={`project-${project.id}`}
+      initial={reduce ? false : { opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{
+        duration: 0.5,
+        delay: reduce ? 0 : index * 0.06,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className={cn(
+        "grid grid-cols-1 gap-8 rounded-[24px] border bg-[#FAF7F2] p-6 shadow-[0_8px_30px_rgba(17,17,17,0.03)] transition-all duration-300 sm:p-8 lg:grid-cols-12 lg:items-stretch lg:gap-8 lg:p-10",
+        isFocused
+          ? "border-[#D9541E] ring-2 ring-[#D9541E]/25 shadow-[0_18px_46px_rgba(217,84,30,0.16)]"
+          : "border-[#111111]/10"
+      )}
+    >
+      {/* Left Column: Tags, Title, Summary, Year, Action CTA */}
+      <div className="flex flex-col justify-between lg:col-span-4">
+        <div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-md border border-[#111111]/10 bg-[#F3EEE3] px-2.5 py-1 font-mono text-[10px] font-medium tracking-wider text-[#5C554C] uppercase"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <h3 className="mt-4 text-2xl font-semibold tracking-tight text-[#111111] sm:text-[1.65rem]">
+            {project.title}
+          </h3>
+
+          <p className="mt-3 text-sm leading-relaxed text-[#5C554C]">
+            {project.summary}
+          </p>
+
+          <div className="mt-4 font-mono text-[11px] font-medium tracking-wider text-[#5C554C]/80 uppercase">
+            {project.year}
+          </div>
+        </div>
+
+        <div className="mt-7 flex flex-wrap items-center gap-3">
+          {externalHref ? (
+            <ArchitecturalButton
+              href={externalHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="light"
+              arrow="up-right"
+            >
+              {project.actionLabel}
+            </ArchitecturalButton>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onInspect(project)}
+              className="group inline-flex cursor-pointer items-center gap-3 rounded-xl border border-[#111111]/12 bg-[#FFFFFF] p-1.5 pl-4 text-sm font-semibold tracking-tight text-[#111111] shadow-[0_4px_14px_rgba(17,17,17,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D9541E]/50"
+            >
+              <span>{project.actionLabel}</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#111111]/8 bg-[#F3EEE3] group-hover:bg-[#D9541E]/15">
+                <Eye className="h-3.5 w-3.5 text-[#111111]" />
+              </span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => onInspect(project)}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-2 font-mono text-[11px] font-medium text-[#5C554C] transition-colors hover:text-[#D9541E]"
+          >
+            <Eye className="h-3.5 w-3.5" />
+            <span>Inspect UI</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Middle Column: Big Bold Metric & Short Caption */}
+      <div className="flex flex-col justify-between border-y border-[#111111]/8 py-5 lg:col-span-3 lg:border-x lg:border-y-0 lg:px-7 lg:py-0">
+        <div className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#5C554C]/70 uppercase">
+          ENTRY // {project.number}
+        </div>
+        <div className="my-4 lg:my-0">
+          <div className="text-4xl font-semibold tracking-[-0.04em] text-[#111111] sm:text-5xl">
+            {project.metric}
+          </div>
+          <p className="mt-2 text-xs font-medium text-[#5C554C] sm:text-sm">
+            {project.metricCaption}
+          </p>
+        </div>
+        <div className="font-mono text-[10px] text-[#5C554C]/70">
+          CLICK PREVIEW TO EXPAND
+        </div>
+      </div>
+
+      {/* Right Column: Interactive 3D Tilt Preview Container */}
+      <div className="lg:col-span-5">
+        <motion.button
+          type="button"
+          onClick={() => onInspect(project)}
+          onMouseMove={handleFrameMove}
+          onMouseLeave={handleFrameLeave}
+          style={
+            reduce
+              ? undefined
+              : { rotateX, rotateY, transformPerspective: 950 }
+          }
+          className="group relative block h-full min-h-[250px] w-full cursor-pointer overflow-hidden rounded-2xl border border-[#111111]/12 bg-white text-left shadow-[0_12px_28px_rgba(17,17,17,0.06)] transition-all duration-300 hover:border-[#D9541E]/55 hover:shadow-[0_20px_44px_rgba(217,84,30,0.16)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9541E]"
+        >
+          <div className="h-full transition-transform duration-300 group-hover:scale-[1.02]">
+            <ProjectUiPreview projectId={project.id} />
+          </div>
+
+          <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#111111]/85 px-2.5 py-1 font-mono text-[10px] font-medium text-[#F3EEE3] opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
+            <Eye className="h-3 w-3 text-[#D9541E]" />
+            Inspect
+          </span>
+        </motion.button>
+      </div>
+    </motion.article>
+  );
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+ * Interactive Project Inspection Lightbox Modal
+ * ------------------------------------------------------------------------------------------------------------- */
+
+function ProjectLightboxModal({
+  project,
+  onClose,
+}: {
+  project: ProjectItem | null;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    if (!project) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [project, onClose]);
+
+  return (
+    <AnimatePresence>
+      {project && (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${project.title} interactive preview`}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#111111]/65 p-4 backdrop-blur-sm"
+          onClick={onClose}
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.96 }}
+            transition={{ type: "spring", stiffness: 360, damping: 28 }}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-3xl overflow-hidden rounded-[24px] border border-[#111111]/15 bg-[#FAF7F2] p-6 shadow-[0_32px_90px_rgba(0,0,0,0.45)] sm:p-8"
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-[#111111]/10 pb-4">
+              <div>
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#D9541E]">
+                  <span>PROJECT {project.number}</span>
+                  <span className="text-[#5C554C]/40">/</span>
+                  <span className="text-[#5C554C]">{project.year}</span>
+                </div>
+                <h3 className="mt-1 text-2xl font-bold tracking-tight text-[#111111]">
+                  {project.title}
+                </h3>
+              </div>
+
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close preview modal"
+                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#111111]/12 bg-white text-[#111111] transition-colors hover:border-[#D9541E] hover:text-[#D9541E]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="mt-5 overflow-hidden rounded-2xl border border-[#111111]/12 shadow-sm">
+              <ProjectUiPreview projectId={project.id} />
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-12">
+              <div className="sm:col-span-7">
+                <p className="text-sm leading-relaxed text-[#5C554C]">
+                  {project.summary}
+                </p>
+                <ul className="mt-4 space-y-2">
+                  {project.highlights.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2 text-xs leading-relaxed text-[#111111]"
+                    >
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D9541E]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="flex flex-col justify-between rounded-xl border border-[#111111]/10 bg-[#F3EEE3]/75 p-4 sm:col-span-5">
+                <div>
+                  <div className="font-mono text-[10px] font-semibold tracking-wider text-[#5C554C] uppercase">
+                    KEY HIGHLIGHT
+                  </div>
+                  <div className="mt-1 text-2xl font-bold text-[#111111]">
+                    {project.metric}
+                  </div>
+                  <div className="text-xs text-[#5C554C]">
+                    {project.metricCaption}
+                  </div>
+                </div>
+
+                {(project.liveUrl || project.githubUrl) && (
+                  <a
+                    href={project.liveUrl ?? project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-[#111111] px-4 py-2.5 text-xs font-semibold text-[#F3EEE3] transition-colors hover:bg-[#D9541E]"
+                  >
+                    <span>
+                      {project.liveUrl ? "Open Live Site" : "Open GitHub Repo"}
+                    </span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                )}
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+ * Section 3: ProjectsSection (`#projects`)
+ * ------------------------------------------------------------------------------------------------------------- */
+
+export function ProjectsSection({
+  inspectedProject,
+  focusedProjectId,
+  onInspectProject,
+}: {
+  inspectedProject: ProjectItem | null;
+  focusedProjectId?: string | null;
+  onInspectProject: (project: ProjectItem | null) => void;
+}) {
+  return (
+    <section
+      id="projects"
+      aria-label="Selected projects"
+      className="bg-[#F3EEE3] py-20 sm:py-28"
+    >
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+        <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <div className="font-mono text-xs font-semibold tracking-[0.16em] text-[#5C554C] uppercase">
+              02 PROJECTS
+            </div>
+            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[#111111] sm:text-5xl">
+              Selected work
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-[#5C554C]">
+            Deployed frontend portals, AI-powered WhatsApp automation systems,
+            and transactional retail tools built end-to-end.
+          </p>
+        </div>
+
+        <div className="space-y-6">
+          {PORTFOLIO_PROJECTS.map((project, index) => (
+            <ProjectBentoRow
+              key={project.id}
+              project={project}
+              index={index}
+              isFocused={focusedProjectId === project.id}
+              onInspect={(item) => onInspectProject(item)}
+            />
+          ))}
+        </div>
+      </div>
+
+      <ProjectLightboxModal
+        project={inspectedProject}
+        onClose={() => onInspectProject(null)}
+      />
+    </section>
+  );
+}
