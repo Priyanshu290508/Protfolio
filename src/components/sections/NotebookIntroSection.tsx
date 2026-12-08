@@ -25,6 +25,7 @@ import {
 } from "motion/react";
 import { RotateCcw } from "lucide-react";
 import {
+  CONTACT_INFO,
   HERO_EXPERIENCES,
   NOTEBOOK_NAV_ITEMS,
   type ExperienceItem,
@@ -685,13 +686,13 @@ function SketchVideo({
                 reduce
                   ? { opacity }
                   : {
-                      opacity,
-                      x: fallbackX,
-                      y: fallbackY,
-                      rotateX: fallbackRotateX,
-                      rotateY: fallbackRotateY,
-                      transformPerspective: 900,
-                    }
+                    opacity,
+                    x: fallbackX,
+                    y: fallbackY,
+                    rotateX: fallbackRotateX,
+                    rotateY: fallbackRotateY,
+                    transformPerspective: 900,
+                  }
               }
               className="relative z-10 flex h-full w-full items-center justify-center"
             >
@@ -875,142 +876,159 @@ export function NotebookIntroSection({
             <div className="nb-gutter relative z-10 flex flex-1 items-center pb-28 pt-4 sm:pb-32 sm:pt-6 lg:pb-36 lg:pt-8">
               <div className="relative w-full lg:w-[58%] xl:w-[54%]">
 
-              {/* 0: Eyebrow Label */}
-              <p
-                className="nb-label nb-enter font-bold text-nb-label uppercase"
-                style={order(0)}
-              >
-                WHO AM I
-              </p>
-
-              {/* 1: Headline + Animated MarkerHighlight */}
-              <h2
-                className="nb-title nb-enter font-bold text-nb-ink"
-                style={order(1)}
-              >
-                I engineer and ship <br />
-                web <MarkerHighlight>experiences</MarkerHighlight>
-              </h2>
-
-              {/* 2: Merged Bio Paragraph with Interactive ExperienceBadge Pills */}
-              <p
-                className="mt-4 max-w-2xl text-[0.9rem] leading-[1.95] text-nb-muted nb-enter sm:text-[1rem]"
-                style={order(2)}
-              >
-                I’m Priyanshu, a B.Tech CSE undergrad &amp; full-stack developer
-                in India focused on solving problems—not just writing code. I
-                build fast prototypes across{" "}
-                <span className="whitespace-nowrap">
-                  <ExperienceBadge experience={HERO_EXPERIENCES.hackathons} />
-                </span>
-                , collaborate with{" "}
-                <span className="whitespace-nowrap">
-                  <ExperienceBadge
-                    experience={HERO_EXPERIENCES.taruguardians}
-                  />
-                </span>
-                , and craft AI &amp; web tools like{" "}
-                <span className="whitespace-nowrap">
-                  <ExperienceBadge experience={HERO_EXPERIENCES.chirpdesk} />
-                </span>
-                , learning from first principles and finishing the last ten
-                percent cleanly.
-              </p>
-
-              {/* 3: Merged Tactile Notebook Index Stat Cards */}
-              <div
-                className="nb-enter mt-6 grid max-w-md grid-cols-2 gap-3.5"
-                style={order(3)}
-              >
-                <NotebookStatCard
-                  target={6}
-                  label="Deployed & Active Builds"
-                />
-                <NotebookStatCard
-                  target={10}
-                  label="Hackathons, CTFs & Prototypes"
-                />
-              </div>
-
-              {/* 4: Primary & Secondary Actions */}
-              <div
-                className="nb-enter mt-6 flex flex-wrap items-center gap-x-9 gap-y-4"
-                style={order(4)}
-              >
-                <a
-                  href="#projects"
-                  data-cursor="cta"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigateToSection("projects");
-                  }}
-                  className="nb-button"
+                {/* 0: Eyebrow Label */}
+                <p
+                  className="nb-label nb-enter font-bold text-nb-label uppercase"
+                  style={order(0)}
                 >
-                  View My Work
-                  <span aria-hidden="true" className="nb-button-arrow">
-                    ↗
-                  </span>
-                </a>
-
-                <a
-                  href="#contact"
-                  data-cursor="cta"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigateToSection("contact");
-                  }}
-                  className="nb-link text-nb-ink"
-                >
-                  Let’s meet each other
-                  <PenUnderline className="nb-underline" />
-                </a>
-              </div>
-
-              {/* 5: Avatar Stack + Vertical Rule + Pulsing Availability Dot */}
-              <div
-                className="nb-enter mt-8 flex flex-wrap items-center gap-4 sm:gap-5"
-                style={order(5)}
-              >
-                <AvatarStack />
-                <span
-                  aria-hidden="true"
-                  className="hidden h-7 w-px bg-nb-rule sm:inline-block"
-                />
-                <p className="flex items-center gap-3 text-sm text-nb-muted">
-                  <span aria-hidden="true" className="nb-live" />
-                  Available for internships &amp; collabs
+                  WHO AM I
                 </p>
-              </div>
 
-              {/* Mobile & Tablet Framed Girl Sketch + Tilted Red Rubber Stamp (< lg) */}
-              <div
-                className="nb-enter mt-10 flex flex-col items-center lg:hidden"
-                style={order(5)}
-              >
-                <div className="relative flex w-full max-w-[300px] items-center justify-center px-2 py-2 sm:max-w-[340px]">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -inset-3 flex items-center justify-center"
-                  >
-                    <PencilGrid className="size-full" />
-                  </div>
-                  <img
-                    src="/girl-sketch.png"
-                    alt="Graphite pencil sketch of Priyanshu, an Indian female software developer with glasses, headphones, and a laptop"
-                    decoding="async"
-                    draggable={false}
-                    className="nb-sketch-still relative z-10 max-h-[260px] w-auto object-contain sm:max-h-[300px]"
-                  />
-                  <div className="absolute -right-2 bottom-1 z-20 origin-bottom-right scale-[0.72] sm:scale-[0.82]">
-                    <CustomRubberStamp
-                      show={docked}
-                      settled={sketchIntroDone}
-                      delay={TIMING.stamp + 0.6}
-                      rotate={-10}
+                {/* 1: Headline + Animated MarkerHighlight */}
+                <h2
+                  className="nb-title nb-enter font-bold text-nb-ink"
+                  style={order(1)}
+                >
+                  I engineer and ship <br />
+                  web <MarkerHighlight>experiences</MarkerHighlight>
+                </h2>
+
+                {/* 2: Merged Bio Paragraph with Interactive ExperienceBadge Pills */}
+                <p
+                  className="mt-4 max-w-2xl text-[0.9rem] leading-[1.95] text-nb-muted nb-enter sm:text-[1rem]"
+                  style={order(2)}
+                >
+                  I’m Priyanshu, a B.Tech CSE undergrad at Haldia Institute of
+                  Technology &amp; full-stack developer in India focused on solving
+                  problems—not just writing code. I
+                  build fast prototypes across{" "}
+                  <span className="whitespace-nowrap">
+                    <ExperienceBadge experience={HERO_EXPERIENCES.hackathons} />
+                  </span>
+                  , collaborate with{" "}
+                  <span className="whitespace-nowrap">
+                    <ExperienceBadge
+                      experience={HERO_EXPERIENCES.taruguardians}
                     />
+                  </span>
+                  , and craft AI &amp; web tools like{" "}
+                  <span className="whitespace-nowrap">
+                    <ExperienceBadge experience={HERO_EXPERIENCES.chirpdesk} />
+                  </span>
+                  , learning from first principles and finishing the last ten
+                  percent cleanly.
+                </p>
+
+                {/* 3: Merged Tactile Notebook Index Stat Cards */}
+                <div
+                  className="nb-enter mt-6 grid max-w-md grid-cols-2 gap-3.5"
+                  style={order(3)}
+                >
+                  <NotebookStatCard
+                    target={6}
+                    label="Deployed & Active Builds"
+                  />
+                  <NotebookStatCard
+                    target={10}
+                    label="Hackathons, CTFs & Prototypes"
+                  />
+                </div>
+
+                {/* 4: Primary & Secondary Actions */}
+                <div
+                  className="nb-enter mt-6 flex flex-wrap items-center gap-x-5 gap-y-3.5 sm:gap-x-8"
+                  style={order(4)}
+                >
+                  <a
+                    href="#projects"
+                    data-cursor="cta"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToSection("projects");
+                    }}
+                    className="nb-button min-h-[44px]"
+                  >
+                    View My Work
+                    <span aria-hidden="true" className="nb-button-arrow">
+                      ↗
+                    </span>
+                  </a>
+
+                  <a
+                    href={CONTACT_INFO.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor="cta"
+                    className="group inline-flex min-h-[44px] items-center gap-[0.6em] rounded-[2px] border border-nb-ink/25 bg-nb-card px-[1.35em] py-[0.88em] font-bold tracking-[0.02em] text-nb-ink shadow-[0_1px_0_rgb(31_27_22_/_0.08)] transition-colors duration-200 hover:border-nb-ink/60 hover:bg-nb-paper focus-visible:outline-[1.5px] focus-visible:outline-offset-[3px] focus-visible:outline-nb-ink"
+                  >
+                    Resume PDF
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    >
+                      ↗
+                    </span>
+                  </a>
+
+                  <a
+                    href="#contact"
+                    data-cursor="cta"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToSection("contact");
+                    }}
+                    className="nb-link text-nb-ink"
+                  >
+                    Let’s meet each other
+                    <PenUnderline className="nb-underline" />
+                  </a>
+                </div>
+
+                {/* 5: Avatar Stack + Vertical Rule + Pulsing Availability Dot */}
+                <div
+                  className="nb-enter mt-8 flex flex-wrap items-center gap-4 sm:gap-5"
+                  style={order(5)}
+                >
+                  <AvatarStack />
+                  <span
+                    aria-hidden="true"
+                    className="hidden h-7 w-px bg-nb-rule sm:inline-block"
+                  />
+                  <p className="flex items-center gap-3 text-sm text-nb-muted">
+                    <span aria-hidden="true" className="nb-live" />
+                    Available for internships &amp; collabs
+                  </p>
+                </div>
+
+                {/* Mobile & Tablet Framed Girl Sketch + Tilted Red Rubber Stamp (< lg) */}
+                <div
+                  className="nb-enter mt-10 flex flex-col items-center lg:hidden"
+                  style={order(5)}
+                >
+                  <div className="relative flex w-full max-w-[300px] items-center justify-center px-2 py-2 sm:max-w-[340px]">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -inset-3 flex items-center justify-center"
+                    >
+                      <PencilGrid className="size-full" />
+                    </div>
+                    <img
+                      src="/girl-sketch.png"
+                      alt="Graphite pencil sketch of Priyanshu, an Indian female software developer with glasses, headphones, and a laptop"
+                      decoding="async"
+                      draggable={false}
+                      className="nb-sketch-still relative z-10 max-h-[260px] w-auto object-contain sm:max-h-[300px]"
+                    />
+                    <div className="absolute -right-2 bottom-1 z-20 origin-bottom-right scale-[0.72] sm:scale-[0.82]">
+                      <CustomRubberStamp
+                        show={docked}
+                        settled={sketchIntroDone}
+                        delay={TIMING.stamp + 0.6}
+                        rotate={-10}
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
               </div>
             </div>
           </LayoutGroup>

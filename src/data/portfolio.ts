@@ -73,7 +73,7 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     title: "B.Tech in Computer Science & Engineering",
     period: "2025 – Present",
     description:
-      "Building core foundations in DSA (Java & C), Digital Logic, Computer Organization, and systems thinking.",
+      "Haldia Institute of Technology — Building core foundations in DSA (Java & C), Digital Logic, Computer Organization, and systems thinking.",
   },
   {
     id: "national-hackathons",
@@ -87,7 +87,7 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     title: "TaruGuardians College Club",
     period: "Active Member",
     description:
-      "Collaborating on student web development initiatives, technical builds, and campus events.",
+      "Collaborating on student web development initiatives, technical builds, and campus events at Haldia Institute of Technology.",
   },
   {
     id: "play-ctfs-oss",
@@ -115,7 +115,7 @@ export const HERO_EXPERIENCES: Record<
   taruguardians: {
     id: "taruguardians",
     label: "TaruGuardians",
-    role: "College Club Member — Web Dev & Events",
+    role: "College Club Member — Haldia Institute of Technology",
     period: "2026 – Present",
     detail:
       "Building campus web experiences and coordinating technical & community initiatives.",
@@ -365,8 +365,12 @@ export const MARQUEE_BADGES = [
 
 export const CONTACT_INFO = {
   email: "priyanshuvarsha08@gmail.com",
+  phoneDisplay: "+91 9135165077",
+  phoneHref: "tel:+919135165077",
   githubUrl: "https://github.com/Priyanshu290508",
   githubDisplay: "github.com/Priyanshu290508",
-  linkedinUrl: "https://www.linkedin.com/in/priyanshu-706642384",
+  linkedinUrl: "https://www.linkedin.com/in/priyanshu-706642384/",
   linkedinDisplay: "www.linkedin.com/in/priyanshu-706642384",
+  resumeUrl: "/Priyanshu_Resume.pdf",
+  resumeFilename: "Priyanshu_Resume.pdf",
 };

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Mail } from "lucide-react";
+import { Download, Eye, Mail, Phone } from "lucide-react";
 import { CONTACT_INFO } from "@/data/portfolio";
 import {
   BrandSquircle,
@@ -95,6 +95,19 @@ export function ContactFooterSection() {
                   <span className="h-2 w-2 shrink-0 rounded-full bg-[#D9541E]" />
                   HACKATHON COLLABS • OPEN
                 </span>
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                <a
+                  href={CONTACT_INFO.phoneHref}
+                  className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-lg border border-[#F3EEE3]/14 bg-[#1A1A1A] px-3.5 py-2 font-mono text-xs font-medium text-[#F3EEE3] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D9541E]/65 hover:bg-[#202020]"
+                >
+                  <Phone className="h-3.5 w-3.5 shrink-0 text-[#D9541E] transition-transform duration-200 group-hover:scale-110" />
+                  <span>{CONTACT_INFO.phoneDisplay}</span>
+                  <span className="text-[10px] tracking-[0.12em] text-[#9C968D] uppercase">
+                    · Call
+                  </span>
+                </a>
               </div>
             </motion.div>
 
@@ -196,6 +209,51 @@ export function ContactFooterSection() {
                   <DotMatrixArrow variant="up-right" tone="dark" />
                 </span>
               </a>
+
+              {/* Action Row 4: Download Resume + Quick Preview */}
+              <div className="group flex min-h-[72px] items-center justify-between gap-2.5 rounded-2xl border border-[#F3EEE3]/12 bg-[#1A1A1A] p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D9541E]/65 hover:bg-[#202020] sm:gap-3.5 sm:p-4">
+                <a
+                  href={CONTACT_INFO.resumeUrl}
+                  download={CONTACT_INFO.resumeFilename}
+                  className="group/dl flex min-h-[44px] min-w-0 flex-1 items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9541E] sm:gap-3.5"
+                >
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#F3EEE3]/16 bg-[#252525] text-[#F3EEE3] transition-colors group-hover/dl:border-[#D9541E]/50 group-hover/dl:text-[#D9541E]">
+                    <Download className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-sm font-semibold text-[#F3EEE3] sm:text-base">
+                      Download Resume
+                    </div>
+                    <div className="truncate font-mono text-[11px] text-[#9C968D] sm:text-xs">
+                      {CONTACT_INFO.resumeFilename} · PDF
+                    </div>
+                  </div>
+                </a>
+
+                <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+                  <a
+                    href={CONTACT_INFO.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Preview Priyanshu Resume PDF in new tab"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#F3EEE3]/12 bg-[#252525] px-2.5 py-2 font-mono text-[10.5px] font-medium text-[#F3EEE3]/85 transition-colors hover:border-[#D9541E]/65 hover:bg-[#D9541E]/15 hover:text-[#F3EEE3] sm:px-3 sm:text-[11px]"
+                  >
+                    <Eye className="h-3.5 w-3.5 shrink-0 text-[#D9541E]" />
+                    <span>Preview</span>
+                  </a>
+
+                  <a
+                    href={CONTACT_INFO.resumeUrl}
+                    download={CONTACT_INFO.resumeFilename}
+                    aria-label="Download Priyanshu Resume PDF"
+                    className="-mr-1 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9541E]"
+                  >
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#F3EEE3]/10 bg-[#252525] transition-colors group-hover:bg-[#D9541E]">
+                      <DotMatrixArrow variant="right" tone="dark" />
+                    </span>
+                  </a>
+                </div>
+              </div>
             </motion.div>
           </div>
         </div>

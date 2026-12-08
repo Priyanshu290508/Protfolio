@@ -262,7 +262,7 @@ export function JourneySection({
                 {!imgFailed ? (
                   <img
                     src="/girl-portrait.png"
-                    alt="Portrait of Priyanshu, B.Tech CSE undergraduate and full-stack developer"
+                    alt="Portrait of Priyanshu, B.Tech CSE undergraduate at Haldia Institute of Technology"
                     onError={() => setImgFailed(true)}
                     draggable={false}
                     className="h-full w-full origin-bottom object-contain object-bottom pt-6 transition-transform duration-500 hover:scale-[1.02]"
