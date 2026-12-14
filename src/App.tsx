@@ -37,27 +37,41 @@ export function App() {
     return () => unsubscribe();
   }, [scrollYProgress]);
 
-  // Track active section in viewport for Breadcrumb bar & Floating Dock
+  // Track active section reliably across scroll positions for Breadcrumb bar & Floating Dock
   useEffect(() => {
-    const elements = ALL_SECTION_META.map((item) =>
-      document.getElementById(item.id)
-    ).filter((el): el is HTMLElement => Boolean(el));
+    const updateActiveSection = () => {
+      if (window.scrollY < 100) {
+        setActiveSectionId("hey");
+        return;
+      }
 
-    if (elements.length === 0) return;
+      if (
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 40
+      ) {
+        setActiveSectionId(ALL_SECTION_META[ALL_SECTION_META.length - 1].id);
+        return;
+      }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSectionId(entry.target.id);
-          }
+      const triggerY = window.innerHeight * 0.38;
+      let currentId: string = ALL_SECTION_META[0].id;
+      for (const item of ALL_SECTION_META) {
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= triggerY) {
+          currentId = item.id;
         }
-      },
-      { rootMargin: "-35% 0px -50% 0px", threshold: 0.01 }
-    );
+      }
+      setActiveSectionId(currentId);
+    };
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
   }, []);
 
   const navigateToSection = useCallback((sectionId: string) => {

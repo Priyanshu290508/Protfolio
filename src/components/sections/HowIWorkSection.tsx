@@ -61,7 +61,7 @@ function IsometricStackWireframe({
       onMouseEnter={() => canHover && setHovered(true)}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative flex h-[240px] w-full max-w-[260px] items-center justify-center sm:h-[290px] lg:h-[430px] lg:max-w-[300px]"
+      className="relative flex h-[250px] w-full max-w-[280px] items-center justify-center sm:h-[310px] lg:h-[450px] lg:max-w-[340px]"
     >
       {/* Outer delicate architectural bracket frame */}
       <div
@@ -250,7 +250,7 @@ export function HowIWorkSection() {
           }
         }}
         className={cn(
-          "relative min-h-[44px] cursor-pointer p-5 transition-colors duration-200 sm:p-8",
+          "relative min-h-[44px] cursor-pointer p-4 transition-colors duration-200 sm:p-6",
           isActive ? "bg-[#1A1A1A]/75" : "hover:bg-[#1A1A1A]/40"
         )}
       >
@@ -259,25 +259,25 @@ export function HowIWorkSection() {
           <motion.span
             layoutId={`how-active-bar-${layoutGroupPrefix}`}
             transition={{ type: "spring", stiffness: 380, damping: 30 }}
-            className="absolute bottom-5 left-0 top-5 w-[3px] rounded-full bg-[#D9541E] sm:bottom-6 sm:top-6"
+            className="absolute bottom-4 left-0 top-4 w-[3px] rounded-full bg-[#D9541E] sm:bottom-5 sm:top-5"
           />
         )}
 
-        <div className="mb-3 flex items-center justify-between font-mono text-[11px]">
+        <div className="mb-1.5 font-mono text-[10.5px] font-semibold tracking-wider uppercase">
           <span
             className={cn(
-              "font-semibold tracking-wider uppercase transition-colors",
+              "transition-colors",
               isActive ? "text-[#D9541E]" : "text-[#9C968D]"
             )}
           >
-            {item.number} // PRINCIPLE
+            {item.number}
           </span>
         </div>
 
-        <h3 className="text-lg font-semibold tracking-tight text-[#F3EEE3] sm:text-xl">
+        <h3 className="text-base font-semibold tracking-tight text-[#F3EEE3] sm:text-lg">
           {item.title}
         </h3>
-        <p className="mt-2.5 text-sm leading-relaxed text-[#9C968D]">
+        <p className="mt-1 text-xs leading-snug text-[#9C968D] sm:text-[13px]">
           {item.description}
         </p>
       </div>
@@ -339,13 +339,13 @@ export function HowIWorkSection() {
           </div>
         </div>
 
-        {/* Desktop 3-Column Layout (lg+): Left Quadrants | Center Isometric Stack | Right Quadrants */}
-        <div className="mt-12 hidden border border-[#F3EEE3]/12 bg-[#111111]/65 lg:grid lg:grid-cols-12 lg:divide-x lg:divide-[#F3EEE3]/10">
-          <div className="divide-y divide-[#F3EEE3]/10 lg:col-span-4">
+        {/* Desktop 3-Column Layout (lg+): Compact Side Quadrants Flanking Center 3D Wireframe */}
+        <div className="mt-10 hidden border border-[#F3EEE3]/12 bg-[#111111]/65 lg:grid lg:grid-cols-[minmax(220px,0.82fr)_minmax(0,1.36fr)_minmax(220px,0.82fr)] lg:items-center lg:divide-x lg:divide-[#F3EEE3]/10">
+          <div className="flex h-full flex-col justify-center divide-y divide-[#F3EEE3]/10">
             {leftQuadrants.map((item) => renderQuadrant(item, "desktop"))}
           </div>
 
-          <div className="flex items-center justify-center p-4 lg:col-span-4">
+          <div className="flex items-center justify-center p-6">
             <IsometricStackWireframe
               activeLayer={activeQuadrant.layerIndex}
               sectionRef={sectionRef}
@@ -353,7 +353,7 @@ export function HowIWorkSection() {
             />
           </div>
 
-          <div className="divide-y divide-[#F3EEE3]/10 lg:col-span-4">
+          <div className="flex h-full flex-col justify-center divide-y divide-[#F3EEE3]/10">
             {rightQuadrants.map((item) => renderQuadrant(item, "desktop"))}
           </div>
         </div>

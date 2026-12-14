@@ -111,7 +111,7 @@ export function JourneySection({
               <span className="text-[#D9541E]">building in public.*</span>
             </h2>
 
-            {/* Interactive 4-Item Vertical Timeline / Milestone List */}
+            {/* Interactive 4-Item Single-Line Timeline / Milestone List */}
             <div className="mt-8 divide-y divide-[#111111]/10 border-y border-[#111111]/10">
               {JOURNEY_MILESTONES.map((milestone) => {
                 const isActive = activeMilestoneId === milestone.id;
@@ -131,9 +131,9 @@ export function JourneySection({
                       }
                     }}
                     className={cn(
-                      "group relative min-h-[44px] cursor-pointer py-5 pl-4 pr-2 transition-colors duration-200 sm:pl-5",
+                      "group relative flex min-h-[48px] cursor-pointer items-center py-3.5 pl-4 pr-2 transition-colors duration-200 sm:py-4 sm:pl-5",
                       isActive
-                        ? "bg-[#FAF7F2]/80"
+                        ? "bg-[#FAF7F2]/85"
                         : "hover:bg-[#FAF7F2]/45"
                     )}
                   >
@@ -146,37 +146,38 @@ export function JourneySection({
                           stiffness: 400,
                           damping: 32,
                         }}
-                        className="absolute bottom-3 left-0 top-3 w-[3px] rounded-full bg-[#D9541E]"
+                        className="absolute bottom-2.5 left-0 top-2.5 w-[3px] rounded-full bg-[#D9541E]"
                       />
                     )}
 
                     <div
                       className={cn(
-                        "transition-transform duration-200",
+                        "flex min-w-0 flex-1 flex-col gap-1 transition-transform duration-200 sm:flex-row sm:items-center sm:gap-4",
                         isActive
                           ? "translate-x-1.5"
                           : "group-hover:translate-x-1.5"
                       )}
                     >
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h3 className="text-base font-semibold tracking-tight text-[#111111] sm:text-[1.0625rem]">
+                      <span
+                        className={cn(
+                          "w-fit shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider uppercase transition-colors sm:min-w-[88px] sm:text-center",
+                          isActive
+                            ? "border-[#D9541E]/35 bg-[#D9541E]/10 text-[#D9541E]"
+                            : "border-[#111111]/10 bg-[#FAF7F2] text-[#5C554C]"
+                        )}
+                      >
+                        {milestone.period}
+                      </span>
+
+                      <div className="min-w-0 flex-1 text-sm leading-snug">
+                        <span className="font-semibold text-[#111111]">
                           {milestone.title}
-                        </h3>
-                        <span
-                          className={cn(
-                            "rounded-md border px-2 py-0.5 font-mono text-[10.5px] font-medium transition-colors",
-                            isActive
-                              ? "border-[#D9541E]/35 bg-[#D9541E]/10 text-[#D9541E]"
-                              : "border-[#111111]/10 bg-[#FAF7F2] text-[#5C554C]"
-                          )}
-                        >
-                          {milestone.period}
+                        </span>
+                        <span className="text-[#5C554C]">
+                          {" "}
+                          — {milestone.description}
                         </span>
                       </div>
-
-                      <p className="mt-2 text-xs leading-relaxed text-[#5C554C] sm:text-sm">
-                        {milestone.description}
-                      </p>
                     </div>
                   </div>
                 );

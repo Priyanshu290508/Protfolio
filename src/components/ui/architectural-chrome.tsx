@@ -256,8 +256,8 @@ export function TopBreadcrumbBar({
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#111111]/8 bg-[#F3EEE3]/85 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-12">
+    <header className="sticky top-0 z-40 border-b border-[#111111]/[0.05] bg-[#F3EEE3]/70 backdrop-blur-md">
+      <div className="mx-auto flex h-11 max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-12 sm:px-6 lg:px-12">
         {/* Left Identity */}
         <a
           href="#hey"
@@ -265,36 +265,36 @@ export function TopBreadcrumbBar({
             e.preventDefault();
             handleCrumbClick("hey");
           }}
-          className="inline-flex min-h-[44px] shrink-0 items-center text-sm font-semibold tracking-tight text-[#111111] transition-colors hover:text-[#D9541E]"
+          className="inline-flex min-h-[44px] shrink-0 items-center text-[13px] font-medium tracking-tight text-[#111111]/70 transition-colors hover:text-[#111111]"
         >
           Priyanshu
         </a>
 
-        {/* Center/Right Interactive Breadcrumb Bar (JetBrains Mono 12px) */}
+        {/* Center/Right Interactive Breadcrumb Bar (Lightweight Low-Contrast Mono) */}
         <nav
           aria-label="Breadcrumb"
-          className="flex min-w-0 items-center justify-end gap-1.5 font-mono text-[11px] sm:justify-center sm:gap-2 sm:text-[12px]"
+          className="flex min-w-0 items-center justify-end gap-1.5 font-mono text-[10.5px] sm:justify-center sm:gap-2 sm:text-[11px]"
         >
           <button
             type="button"
             onClick={() => handleCrumbClick("hey")}
-            className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center text-[#5C554C] transition-colors hover:text-[#111111]"
+            className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center text-[#5C554C]/60 transition-colors hover:text-[#111111]"
           >
             Home
           </button>
-          <span aria-hidden="true" className="text-[#5C554C]/45">
+          <span aria-hidden="true" className="text-[#5C554C]/30">
             /
           </span>
           <button
             type="button"
             onClick={() => handleCrumbClick("projects")}
             aria-label="Portfolio"
-            className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center text-[#5C554C] transition-colors hover:text-[#111111]"
+            className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center text-[#5C554C]/60 transition-colors hover:text-[#111111]"
           >
             <span className="sm:hidden">…</span>
             <span className="hidden sm:inline">Portfolio</span>
           </button>
-          <span aria-hidden="true" className="text-[#5C554C]/45">
+          <span aria-hidden="true" className="text-[#5C554C]/30">
             /
           </span>
           <button
@@ -303,37 +303,37 @@ export function TopBreadcrumbBar({
             className={cn(
               "inline-flex min-h-[44px] min-w-0 cursor-pointer items-center gap-1.5 truncate font-medium transition-colors",
               active.projectTitle
-                ? "text-[#5C554C] hover:text-[#111111]"
-                : "text-[#D9541E]"
+                ? "text-[#5C554C]/65 hover:text-[#111111]"
+                : "text-[#D9541E]/85"
             )}
           >
             {!active.projectTitle && (
-              <span className="relative flex h-1.5 w-1.5 shrink-0">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D9541E] opacity-75" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#D9541E]" />
-              </span>
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D9541E]/80"
+              />
             )}
             <span className="truncate">{active.sectionLabel}</span>
           </button>
 
           {active.projectTitle ? (
             <>
-              <span aria-hidden="true" className="shrink-0 text-[#5C554C]/45">
+              <span aria-hidden="true" className="shrink-0 text-[#5C554C]/30">
                 /
               </span>
-              <span className="inline-flex min-w-0 max-w-[115px] items-center gap-1.5 truncate font-semibold text-[#D9541E] sm:max-w-[200px]">
-                <span className="relative flex h-1.5 w-1.5 shrink-0">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D9541E] opacity-75" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#D9541E]" />
-                </span>
+              <span className="inline-flex min-w-0 max-w-[115px] items-center gap-1.5 truncate font-medium text-[#D9541E]/90 sm:max-w-[200px]">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D9541E]/80"
+                />
                 <span className="truncate">{active.projectTitle}</span>
               </span>
             </>
           ) : null}
         </nav>
 
-        {/* Right Role Title (Hidden on phones so nothing wraps or collides) */}
-        <span className="hidden shrink-0 text-xs font-medium tracking-tight text-[#5C554C] md:inline">
+        {/* Right Role Title (Subtle & Hidden on phones) */}
+        <span className="hidden shrink-0 text-[11px] font-normal tracking-tight text-[#5C554C]/55 md:inline">
           Full-Stack Developer &amp; CSE Builder
         </span>
       </div>

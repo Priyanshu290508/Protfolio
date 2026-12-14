@@ -35,15 +35,27 @@ export interface WorkPrinciple {
 export interface CapabilityItem {
   id: string;
   title: string;
-  subtitle: string;
-  description: string;
   visualType: "web" | "ai" | "cs";
+  techChips: string[];
   linkedSkills: string[];
 }
 
 export interface SkillItem {
   name: string;
   capabilityId: CapabilityItem["id"];
+  iconKey:
+    | "react"
+    | "ts"
+    | "fastapi"
+    | "db"
+    | "java"
+    | "webhook"
+    | "whatsapp"
+    | "gemini"
+    | "git"
+    | "ui"
+    | "coa"
+    | "ctf";
 }
 
 export interface JourneyMilestone {
@@ -70,31 +82,27 @@ export const SECTION_DOCK_ITEMS = [
 export const JOURNEY_MILESTONES: JourneyMilestone[] = [
   {
     id: "btech-cse",
-    title: "B.Tech in Computer Science & Engineering",
-    period: "2025 – Present",
-    description:
-      "Haldia Institute of Technology — Building core foundations in DSA (Java & C), Digital Logic, Computer Organization, and systems thinking.",
+    title: "B.Tech in Computer Science",
+    period: "2025 – NOW",
+    description: "Haldia Institute of Technology",
   },
   {
     id: "national-hackathons",
     title: "National Hackathons",
     period: "2026",
-    description:
-      "Engineered an AI-based automated border surveillance system for Smart India Hackathon (SIH) and cleared Round 1 of the Adobe University Hackathon.",
+    description: "SIH border AI & Adobe Round 1",
   },
   {
     id: "taruguardians-club",
-    title: "TaruGuardians College Club",
-    period: "Active Member",
-    description:
-      "Collaborating on student web development initiatives, technical builds, and campus events at Haldia Institute of Technology.",
+    title: "TaruGuardians Club",
+    period: "ACTIVE",
+    description: "Campus web builds & tech events",
   },
   {
     id: "play-ctfs-oss",
-    title: "Play, CTFs & Open Source",
-    period: "Ongoing",
-    description:
-      "Grinding Data Structures & Algorithms (LeetCode / Striver's A2Z), exploring Capture The Flag (CTF) cybersecurity challenges, and contributing to open-source communities.",
+    title: "DSA, CTFs & Open Source",
+    period: "ONGOING",
+    description: "Striver A2Z, security & OSS",
   },
 ];
 
@@ -262,32 +270,28 @@ export const HOW_I_WORK_QUADRANTS: WorkPrinciple[] = [
     id: "system-fluency",
     number: "01",
     title: "System Fluency",
-    description:
-      "Moving comfortably from C/Java data structures to PostgreSQL schemas and React interfaces.",
+    description: "From C/Java DSA to React and Postgres.",
     layerIndex: 2,
   },
   {
     id: "ai-native-speed",
     number: "02",
     title: "AI-Native Speed",
-    description:
-      "Leveraging modern AI engineering workflows and Gemini API to prototype fast while manually verifying every bug and edge case.",
+    description: "Rapid Gemini prototypes, verified edge to edge.",
     layerIndex: 0,
   },
   {
     id: "full-stack-ownership",
     number: "03",
     title: "Full-Stack Ownership",
-    description:
-      "Owning UI design, REST webhooks, authentication, database persistence, and deployment end-to-end.",
+    description: "UI, webhooks, auth, and live cloud deploy.",
     layerIndex: 1,
   },
   {
     id: "shipped-continuously",
     number: "04",
     title: "Shipped Continuously",
-    description:
-      "Hackathon-tested execution across Smart India Hackathon, Adobe Hackathon, and real deployed builds.",
+    description: "Tested across SIH, Adobe, and live builds.",
     layerIndex: 0,
   },
 ];
@@ -295,40 +299,34 @@ export const HOW_I_WORK_QUADRANTS: WorkPrinciple[] = [
 export const CAPABILITIES: CapabilityItem[] = [
   {
     id: "web-engineering",
-    title: "Full-Stack Web Engineering",
-    subtitle: "Frontend polish backed by real APIs",
-    description:
-      "Responsive React & Tailwind interfaces backed by FastAPI and Supabase.",
+    title: "Full-Stack Web",
     visualType: "web",
+    techChips: ["React", "TypeScript", "Tailwind CSS", "FastAPI", "Supabase"],
     linkedSkills: [
-      "React & Tailwind CSS",
-      "TypeScript & JavaScript",
+      "React & Tailwind",
+      "TypeScript",
       "Python & FastAPI",
-      "Supabase & PostgreSQL",
+      "Supabase & Postgres",
       "UI Prototyping",
       "Git & GitHub",
     ],
   },
   {
     id: "ai-automation",
-    title: "AI & Automation Workflows",
-    subtitle: "Real-time webhooks & LLM pipelines",
-    description:
-      "Meta WhatsApp Cloud API pipelines, Gemini API agents, and live webhooks.",
+    title: "AI & Automation",
     visualType: "ai",
+    techChips: ["Gemini API", "WhatsApp Cloud", "Webhooks", "REST APIs"],
     linkedSkills: [
-      "REST APIs & Webhooks",
-      "Meta WhatsApp Cloud API",
-      "Gemini API Integration",
+      "REST & Webhooks",
+      "WhatsApp Cloud API",
+      "Gemini AI",
     ],
   },
   {
     id: "core-cs",
-    title: "Core CS & Problem Solving",
-    subtitle: "First-principles depth under the hood",
-    description:
-      "First-principles foundations in Java, C, Python, DSA (LeetCode / Striver's A2Z), and CTFs.",
+    title: "Core CS & DSA",
     visualType: "cs",
+    techChips: ["Java", "C", "DSA", "Digital Logic", "CTFs"],
     linkedSkills: [
       "Java & C (DSA)",
       "Digital Logic & COA",
@@ -338,18 +336,18 @@ export const CAPABILITIES: CapabilityItem[] = [
 ];
 
 export const SKILL_LIST: SkillItem[] = [
-  { name: "React & Tailwind CSS", capabilityId: "web-engineering" },
-  { name: "TypeScript & JavaScript", capabilityId: "web-engineering" },
-  { name: "Python & FastAPI", capabilityId: "web-engineering" },
-  { name: "Supabase & PostgreSQL", capabilityId: "web-engineering" },
-  { name: "Java & C (DSA)", capabilityId: "core-cs" },
-  { name: "REST APIs & Webhooks", capabilityId: "ai-automation" },
-  { name: "Meta WhatsApp Cloud API", capabilityId: "ai-automation" },
-  { name: "Gemini API Integration", capabilityId: "ai-automation" },
-  { name: "Git & GitHub", capabilityId: "web-engineering" },
-  { name: "UI Prototyping", capabilityId: "web-engineering" },
-  { name: "Digital Logic & COA", capabilityId: "core-cs" },
-  { name: "CTF & Open Source", capabilityId: "core-cs" },
+  { name: "React & Tailwind", capabilityId: "web-engineering", iconKey: "react" },
+  { name: "TypeScript", capabilityId: "web-engineering", iconKey: "ts" },
+  { name: "Python & FastAPI", capabilityId: "web-engineering", iconKey: "fastapi" },
+  { name: "Supabase & Postgres", capabilityId: "web-engineering", iconKey: "db" },
+  { name: "Java & C (DSA)", capabilityId: "core-cs", iconKey: "java" },
+  { name: "REST & Webhooks", capabilityId: "ai-automation", iconKey: "webhook" },
+  { name: "WhatsApp Cloud API", capabilityId: "ai-automation", iconKey: "whatsapp" },
+  { name: "Gemini AI", capabilityId: "ai-automation", iconKey: "gemini" },
+  { name: "Git & GitHub", capabilityId: "web-engineering", iconKey: "git" },
+  { name: "UI Prototyping", capabilityId: "web-engineering", iconKey: "ui" },
+  { name: "Digital Logic & COA", capabilityId: "core-cs", iconKey: "coa" },
+  { name: "CTF & Open Source", capabilityId: "core-cs", iconKey: "ctf" },
 ];
 
 export const MARQUEE_BADGES = [
