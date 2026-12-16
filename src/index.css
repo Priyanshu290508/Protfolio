@@ -691,3 +691,85 @@
     animation-name: nb-fade-in;
   }
 }
+
+/* ---------------------------------------------------------------------------------------------------------------
+ * Adaptive Liquid Glass Dock Shell (Light & Dark Curvature Optics)
+ * ------------------------------------------------------------------------------------------------------------- */
+.liquid-glass-dock {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.liquid-glass-dock::before {
+  content: "";
+  position: absolute;
+  inset: 1px 12px auto 12px;
+  height: 1px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 500ms ease-out;
+}
+
+.liquid-glass-light {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.28) 55%,
+    rgba(243, 238, 227, 0.36) 100%
+  );
+  backdrop-filter: blur(22px) saturate(190%) brightness(1.04);
+  -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.04);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 3px rgba(255, 255, 255, 0.65),
+    inset 1.5px 0 3px rgba(255, 255, 255, 0.55),
+    inset 0 0 16px rgba(255, 255, 255, 0.28),
+    0 14px 36px -10px rgba(17, 17, 17, 0.16),
+    0 2px 6px rgba(17, 17, 17, 0.06);
+}
+
+.liquid-glass-light::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.95) 20%,
+    rgba(255, 255, 255, 1) 50%,
+    rgba(255, 255, 255, 0.95) 80%,
+    transparent 100%
+  );
+  opacity: 0.9;
+}
+
+.liquid-glass-dark {
+  background: linear-gradient(
+    180deg,
+    rgba(58, 62, 68, 0.46) 0%,
+    rgba(24, 26, 30, 0.42) 55%,
+    rgba(18, 20, 24, 0.52) 100%
+  );
+  backdrop-filter: blur(24px) saturate(185%) brightness(0.96);
+  -webkit-backdrop-filter: blur(24px) saturate(185%) brightness(0.96);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.48),
+    inset 0 -1.5px 2.5px rgba(255, 255, 255, 0.24),
+    inset 2px 0 4px rgba(255, 255, 255, 0.18),
+    inset -2px 0 4px rgba(255, 255, 255, 0.14),
+    inset 0 0 20px rgba(0, 0, 0, 0.35),
+    0 16px 42px -10px rgba(0, 0, 0, 0.58);
+}
+
+.liquid-glass-dark::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 20%,
+    rgba(255, 255, 255, 0.78) 50%,
+    rgba(255, 255, 255, 0.45) 80%,
+    transparent 100%
+  );
+  opacity: 0.85;
+}

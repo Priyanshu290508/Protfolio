@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import {
   BookOpen,
@@ -11,7 +11,7 @@ import {
   VolumeX,
 } from "lucide-react";
 import { SECTION_DOCK_ITEMS } from "@/data/portfolio";
-import { cn } from "@/lib/utils";
+import { cn, useCanHover } from "@/lib/utils";
 
 /* ---------------------------------------------------------------------------------------------------------------
  * Subtle Web Audio API UI Micro-Click Sound Helper (User-toggled)
@@ -355,6 +355,8 @@ const DOCK_ICONS: Record<string, React.ComponentType<{ className?: string }>> = 
 
 const TICK_COUNT = 44;
 
+const DARK_BACKDROP_SECTION_IDS = ["how-i-work", "contact"] as const;
+
 export function FloatingBottomDock({
   activeId,
   activeIndexDisplay,
@@ -372,6 +374,83 @@ export function FloatingBottomDock({
   onNavigate: (id: string) => void;
   onPlayClick: (freq?: number) => void;
 }) {
+  const canHover = useCanHover();
+  const shellRef = useRef<HTMLDivElement>(null);
+  const [isDarkGlass, setIsDarkGlass] = useState(false);
+  const [isPointerHovering, setIsPointerHovering] = useState(false);
+
+  // Adaptive Light / Dark Liquid Glass detection based on dark backdrop behind the dock + .dark theme
+  useEffect(() => {
+    let rafId = 0;
+
+    const evaluateGlassMode = () => {
+      rafId = 0;
+      const globalDark =
+        document.documentElement.classList.contains("dark") ||
+        document.body.classList.contains("dark");
+
+      if (globalDark) {
+        setIsDarkGlass(true);
+        return;
+      }
+
+      const probeY = window.innerHeight - 50;
+      let overDarkSurface = false;
+
+      for (const id of DARK_BACKDROP_SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        // Measure inner dark container if wrapped by cream outer padding
+        const surfaceEl =
+          el.firstElementChild instanceof HTMLElement
+            ? el.firstElementChild
+            : el;
+        const rect = surfaceEl.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom >= probeY) {
+          overDarkSurface = true;
+          break;
+        }
+      }
+
+      setIsDarkGlass(overDarkSurface);
+    };
+
+    const scheduleEvaluation = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(evaluateGlassMode);
+    };
+
+    evaluateGlassMode();
+    window.addEventListener("scroll", scheduleEvaluation, { passive: true });
+    window.addEventListener("resize", scheduleEvaluation);
+
+    const observer = new MutationObserver(scheduleEvaluation);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    observer.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleEvaluation);
+      window.removeEventListener("resize", scheduleEvaluation);
+      observer.disconnect();
+    };
+  }, []);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!canHover || !shellRef.current) return;
+    const rect = shellRef.current.getBoundingClientRect();
+    const xPct = (((e.clientX - rect.left) / rect.width) * 100).toFixed(2);
+    const yPct = (((e.clientY - rect.top) / rect.height) * 100).toFixed(2);
+    shellRef.current.style.setProperty("--glint-x", `${xPct}%`);
+    shellRef.current.style.setProperty("--glint-y", `${yPct}%`);
+  };
+
   const pct = Math.min(100, Math.max(0, Math.round(scrollProgress * 100)));
   const activeTicks = Math.round((pct / 100) * TICK_COUNT);
 
@@ -380,109 +459,163 @@ export function FloatingBottomDock({
       aria-label="Floating navigation dock"
       className="fixed bottom-3 left-1/2 z-50 w-[min(calc(100vw-24px),660px)] -translate-x-1/2 pb-[env(safe-area-inset-bottom)]"
     >
-      <div className="rounded-2xl border border-[#F3EEE3]/14 bg-[#111111]/95 px-2 pb-2 pt-2 text-[#F3EEE3] shadow-[0_24px_60px_rgba(0,0,0,0.52)] backdrop-blur-md sm:px-2.5">
-        {/* Top Row: Scrollable Section Nav Tabs + White "Get In Touch" CTA */}
-        <div className="flex items-center justify-between gap-2">
-          <nav
-            aria-label="Dock sections"
-            className="no-scrollbar flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto py-0.5 sm:gap-1"
-          >
-            {SECTION_DOCK_ITEMS.map((item) => {
-              const isActive = activeId === item.id;
-              const Icon = DOCK_ICONS[item.id] ?? Sparkles;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    onPlayClick(720);
-                    onNavigate(item.id);
-                  }}
-                  className={cn(
-                    "relative inline-flex min-h-[40px] shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium transition-colors duration-200 sm:px-3",
-                    isActive
-                      ? "text-[#FFFFFF]"
-                      : "text-[#9C968D] hover:text-[#F3EEE3]"
-                  )}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="dock-active-squircle"
-                      transition={{
-                        type: "spring",
-                        stiffness: 420,
-                        damping: 32,
-                      }}
-                      className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#D9541E] text-white shadow-[0_4px_14px_rgba(217,84,30,0.5)]"
-                    >
-                      <Icon className="h-3.5 w-3.5" />
-                    </motion.span>
-                  )}
-                  <span className="whitespace-nowrap">{item.label}</span>
-                </button>
-              );
-            })}
-          </nav>
-
-          <button
-            type="button"
-            onClick={() => {
-              onPlayClick(880);
-              onNavigate("contact");
-            }}
-            className="inline-flex min-h-[40px] shrink-0 cursor-pointer items-center rounded-xl bg-[#FFFFFF] px-3 py-2 text-xs font-semibold tracking-tight text-[#111111] transition-all duration-150 hover:bg-[#F3EEE3] active:scale-[0.98] sm:px-3.5"
-          >
-            Get In Touch
-          </button>
-        </div>
-
-        {/* Bottom Row: Index + Tick-Mark Scroll Progress Bar + Percentage + Sound Toggle */}
-        <div className="mt-1.5 flex items-center gap-2 border-t border-[#F3EEE3]/10 px-1.5 pt-1.5 font-mono text-[10px] text-[#9C968D] sm:gap-3">
-          <span className="w-5 shrink-0 tabular-nums text-[#F3EEE3]/75">
-            {activeIndexDisplay}
-          </span>
-
-          {/* Vertical Tick-Mark Progress Meter */}
+      <div
+        ref={shellRef}
+        onPointerEnter={() => canHover && setIsPointerHovering(true)}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={() => setIsPointerHovering(false)}
+        className={cn(
+          "liquid-glass-dock rounded-[28px] px-2.5 pb-2 pt-2 transition-all duration-500 ease-out sm:px-3",
+          isDarkGlass
+            ? "liquid-glass-dark text-white"
+            : "liquid-glass-light text-[#111111]"
+        )}
+      >
+        {/* Subtle Pointer-Following Radial Specular Rim Glint (Desktop Pointer Only) */}
+        {canHover && (
           <div
-            aria-label={`Page scroll progress ${pct}%`}
-            className="flex min-w-0 flex-1 items-center justify-between gap-[1.5px] overflow-hidden sm:gap-[2px]"
-          >
-            {Array.from({ length: TICK_COUNT }).map((_, idx) => {
-              const filled = idx < activeTicks;
-              const isHead = idx === Math.max(0, activeTicks - 1) && activeTicks > 0;
-              return (
-                <span
-                  key={idx}
-                  className={cn(
-                    "block h-2.5 w-[2px] shrink-0 rounded-full transition-colors duration-150",
-                    isHead
-                      ? "h-3 bg-[#ff753d]"
-                      : filled
-                        ? "bg-[#D9541E]"
-                        : "bg-[#F3EEE3]/16"
-                  )}
-                />
-              );
-            })}
+            aria-hidden="true"
+            style={{
+              background: isDarkGlass
+                ? "radial-gradient(170px circle at var(--glint-x, 50%) var(--glint-y, 20%), rgba(255, 255, 255, 0.14), transparent 72%)"
+                : "radial-gradient(170px circle at var(--glint-x, 50%) var(--glint-y, 20%), rgba(255, 255, 255, 0.42), transparent 72%)",
+            }}
+            className={cn(
+              "pointer-events-none absolute inset-0 z-0 transition-opacity duration-300",
+              isPointerHovering ? "opacity-100" : "opacity-0"
+            )}
+          />
+        )}
+
+        {/* Dock Interactive Content Layer */}
+        <div className="relative z-10">
+          {/* Top Row: Scrollable Section Nav Tabs + Adaptive "Get In Touch" CTA */}
+          <div className="flex items-center justify-between gap-2">
+            <nav
+              aria-label="Dock sections"
+              className="no-scrollbar flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto py-0.5 sm:gap-1"
+            >
+              {SECTION_DOCK_ITEMS.map((item) => {
+                const isActive = activeId === item.id;
+                const Icon = DOCK_ICONS[item.id] ?? Sparkles;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      onPlayClick(720);
+                      onNavigate(item.id);
+                    }}
+                    className={cn(
+                      "relative inline-flex min-h-[40px] shrink-0 cursor-pointer items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs transition-colors duration-300 sm:px-3",
+                      isActive
+                        ? isDarkGlass
+                          ? "font-semibold text-[#FFFFFF]"
+                          : "font-semibold text-[#111111]"
+                        : isDarkGlass
+                          ? "font-medium text-white/65 hover:text-[#FFFFFF]"
+                          : "font-medium text-[#4A453E] hover:text-[#111111]"
+                    )}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="dock-active-squircle"
+                        transition={{
+                          type: "spring",
+                          stiffness: 420,
+                          damping: 32,
+                        }}
+                        className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#D9541E] text-white shadow-[0_4px_14px_rgba(217,84,30,0.52)]"
+                      >
+                        <Icon className="h-3.5 w-3.5" />
+                      </motion.span>
+                    )}
+                    <span className="whitespace-nowrap">{item.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+
+            <button
+              type="button"
+              onClick={() => {
+                onPlayClick(880);
+                onNavigate("contact");
+              }}
+              className={cn(
+                "inline-flex min-h-[40px] shrink-0 cursor-pointer items-center rounded-full px-3.5 py-2 text-xs font-semibold tracking-tight transition-all duration-300 active:scale-[0.98] sm:px-4",
+                isDarkGlass
+                  ? "bg-white/[0.94] text-[#111111] shadow-[0_4px_14px_rgba(0,0,0,0.28)] hover:bg-white"
+                  : "bg-[#111111] text-[#FAF7F2] shadow-[inset_0_1px_1px_rgba(255,255,255,0.22),0_4px_14px_rgba(17,17,17,0.18)] hover:bg-[#1a1a1a] hover:shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.42),0_6px_18px_rgba(17,17,17,0.24)]"
+              )}
+            >
+              Get In Touch
+            </button>
           </div>
 
-          <span className="w-8 shrink-0 text-right tabular-nums text-[#F3EEE3]/75">
-            {pct}%
-          </span>
-
-          <button
-            type="button"
-            onClick={onToggleSound}
-            aria-label={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
-            title={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
-            className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[#9C968D] transition-colors hover:text-[#FFFFFF]"
-          >
-            {soundOn ? (
-              <Volume2 className="h-3.5 w-3.5 text-[#D9541E]" />
-            ) : (
-              <VolumeX className="h-3.5 w-3.5" />
+          {/* Bottom Row: Index + Tick-Mark Scroll Progress Bar + Percentage + Sound Toggle */}
+          <div
+            className={cn(
+              "mt-1.5 flex items-center gap-2 border-t px-1.5 pt-1.5 font-mono text-[10px] transition-colors duration-300 sm:gap-3",
+              isDarkGlass
+                ? "border-[rgba(255,255,255,0.12)] text-[rgba(255,255,255,0.72)]"
+                : "border-[rgba(17,17,17,0.10)] text-[#3A3630]"
             )}
-          </button>
+          >
+            <span className="w-5 shrink-0 font-medium tabular-nums">
+              {activeIndexDisplay}
+            </span>
+
+            {/* Vertical Tick-Mark Progress Meter */}
+            <div
+              aria-label={`Page scroll progress ${pct}%`}
+              className="flex min-w-0 flex-1 items-center justify-between gap-[1.5px] overflow-hidden sm:gap-[2px]"
+            >
+              {Array.from({ length: TICK_COUNT }).map((_, idx) => {
+                const filled = idx < activeTicks;
+                const isHead =
+                  idx === Math.max(0, activeTicks - 1) && activeTicks > 0;
+                return (
+                  <span
+                    key={idx}
+                    className={cn(
+                      "block h-2.5 w-[2px] shrink-0 rounded-full transition-colors duration-150",
+                      isHead
+                        ? "h-3 bg-[#ff753d]"
+                        : filled
+                          ? "bg-[#D9541E]"
+                          : isDarkGlass
+                            ? "bg-[rgba(255,255,255,0.22)]"
+                            : "bg-[rgba(17,17,17,0.22)]"
+                    )}
+                  />
+                );
+              })}
+            </div>
+
+            <span className="w-8 shrink-0 text-right font-medium tabular-nums">
+              {pct}%
+            </span>
+
+            <button
+              type="button"
+              onClick={onToggleSound}
+              aria-label={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
+              title={soundOn ? "Mute UI sounds" : "Enable UI sounds"}
+              className={cn(
+                "inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors",
+                isDarkGlass
+                  ? "text-[rgba(255,255,255,0.72)] hover:text-[#FFFFFF]"
+                  : "text-[#3A3630] hover:text-[#111111]"
+              )}
+            >
+              {soundOn ? (
+                <Volume2 className="h-3.5 w-3.5 text-[#D9541E]" />
+              ) : (
+                <VolumeX className="h-3.5 w-3.5" />
+              )}
+            </button>
+          </div>
         </div>
       </div>
     </aside>

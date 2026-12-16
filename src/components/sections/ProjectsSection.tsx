@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -7,10 +7,152 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { ArrowUpRight, CheckCircle2, Eye, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  BookOpen,
+  CheckCircle2,
+  Eye,
+  GitBranch,
+  MessageSquareCode,
+  PackageCheck,
+  ShieldAlert,
+  ShoppingBag,
+  X,
+} from "lucide-react";
 import { PORTFOLIO_PROJECTS, type ProjectItem } from "@/data/portfolio";
 import { ArchitecturalButton } from "@/components/ui/architectural-chrome";
 import { cn, useCanHover } from "@/lib/utils";
+import { AVAILABLE_LOGOS } from "virtual:project-logos";
+
+/* ---------------------------------------------------------------------------------------------------------------
+ * Production Project Logo Renderer (`/logos/<stem>.png|.svg|.webp` + Sleek Lucide Squircle Fallback)
+ * ------------------------------------------------------------------------------------------------------------- */
+
+const PROJECT_LOGO_META: Record<
+  string,
+  {
+    stem: string;
+    label: string;
+    Icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+  }
+> = {
+  "sih-surveillance": {
+    stem: "sih",
+    label: "Smart India Hackathon AI Surveillance logo",
+    Icon: ShieldAlert,
+  },
+  schemeflow: {
+    stem: "schemeflow",
+    label: "SchemeFlow logo",
+    Icon: GitBranch,
+  },
+  balancebook: {
+    stem: "balancebook",
+    label: "BalanceBook logo",
+    Icon: BookOpen,
+  },
+  chirpdesk: {
+    stem: "chirpdesk",
+    label: "Chirpdesk logo",
+    Icon: MessageSquareCode,
+  },
+  "retail-po": {
+    stem: "inventory",
+    label: "Retail Inventory & PO Engine logo",
+    Icon: PackageCheck,
+  },
+  "mega-store": {
+    stem: "megastore",
+    label: "MEGA STORE logo",
+    Icon: ShoppingBag,
+  },
+};
+
+function ProjectLogo({
+  projectId,
+  size = "md",
+  interactive = false,
+  className,
+}: {
+  projectId: string;
+  size?: "sm" | "md";
+  interactive?: boolean;
+  className?: string;
+}) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [projectId]);
+
+  const meta = PROJECT_LOGO_META[projectId] ?? {
+    stem: projectId,
+    label: "Project logo",
+    Icon: ShieldAlert,
+  };
+
+  const candidates = [
+    `/logos/${meta.stem}.png`,
+    `/logos/${meta.stem}.svg`,
+    `/logos/${meta.stem}.webp`,
+    `/logos/${meta.stem}.png.png`,
+  ];
+  const resolvedSrc = candidates.find((p) => AVAILABLE_LOGOS.has(p)) ?? null;
+  const FallbackIcon = meta.Icon;
+  const isSmall = size === "sm";
+
+  if (resolvedSrc && !imgFailed) {
+    return (
+      <span
+        className={cn(
+          "flex shrink-0 items-center justify-center overflow-hidden border border-[#111111]/10 bg-white transition-all duration-200",
+          isSmall
+            ? "h-[18px] w-[18px] rounded-[5px] p-[1.5px]"
+            : "h-11 w-11 rounded-xl p-1.5 shadow-xs",
+          interactive &&
+            "group-hover/card:scale-105 group-hover/card:border-[#D9541E]/55 group-hover/card:shadow-[0_6px_18px_rgba(217,84,30,0.16)]",
+          className
+        )}
+      >
+        <img
+          src={resolvedSrc}
+          alt={meta.label}
+          onError={() => setImgFailed(true)}
+          className="size-full object-contain"
+        />
+      </span>
+    );
+  }
+
+  if (isSmall) {
+    return (
+      <FallbackIcon
+        strokeWidth={1.75}
+        className={cn("h-3.5 w-3.5 shrink-0 text-[#D9541E]", className)}
+      />
+    );
+  }
+
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#111111]/15 bg-[#111111] text-[#F3EEE3] shadow-xs transition-all duration-200",
+        interactive &&
+          "group-hover/card:scale-105 group-hover/card:border-[#D9541E]/60 group-hover/card:shadow-[0_6px_18px_rgba(217,84,30,0.18)]",
+        className
+      )}
+    >
+      <FallbackIcon
+        strokeWidth={1.75}
+        className={cn(
+          "h-5 w-5 transition-colors duration-200",
+          interactive && "group-hover/card:text-[#D9541E]"
+        )}
+      />
+    </span>
+  );
+}
 
 /* ---------------------------------------------------------------------------------------------------------------
  * Bespoke Interactive Project UI Mockups (100% Priyanshu's Real Projects)
@@ -22,7 +164,7 @@ function ProjectUiPreview({ projectId }: { projectId: string }) {
       <div className="flex h-full flex-col justify-between bg-[#FAF7F2] p-4 text-[#111111] sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#111111]/10 pb-3">
           <div className="flex min-w-0 items-center gap-2">
-            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#D9541E]" />
+            <ProjectLogo projectId="sih-surveillance" size="sm" />
             <span className="truncate font-mono text-[11px] font-semibold">
               github.com/MNGLM01/sih-surveillance
             </span>
@@ -74,7 +216,7 @@ function ProjectUiPreview({ projectId }: { projectId: string }) {
       <div className="flex h-full flex-col justify-between bg-[#FAF7F2] p-4 text-[#111111] sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#111111]/10 pb-3">
           <div className="flex min-w-0 items-center gap-2">
-            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#D9541E]" />
+            <ProjectLogo projectId="schemeflow" size="sm" />
             <span className="truncate font-mono text-[11px] font-semibold">
               schemeflow-frontend.onrender.com
             </span>
@@ -125,9 +267,12 @@ function ProjectUiPreview({ projectId }: { projectId: string }) {
     return (
       <div className="flex h-full flex-col justify-between bg-[#FFFFFF] p-4 text-[#111111] sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#111111]/10 pb-3">
-          <span className="font-mono text-[11px] font-semibold text-[#111111]">
-            BalanceBook // Daily Ledger
-          </span>
+          <div className="flex min-w-0 items-center gap-2">
+            <ProjectLogo projectId="balancebook" size="sm" />
+            <span className="truncate font-mono text-[11px] font-semibold text-[#111111]">
+              BalanceBook // Daily Ledger
+            </span>
+          </div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5A9A4E]/12 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#5A9A4E]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#5A9A4E]" />
             VERCEL LIVE
@@ -172,7 +317,7 @@ function ProjectUiPreview({ projectId }: { projectId: string }) {
       <div className="flex h-full flex-col justify-between bg-[#141414] p-4 text-[#F3EEE3] sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
           <div className="flex min-w-0 items-center gap-2 font-mono text-[11px]">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-[#5A9A4E]" />
+            <ProjectLogo projectId="chirpdesk" size="sm" />
             <span className="truncate">Chirpdesk // WhatsApp Cloud + Gemini</span>
           </div>
           <span className="shrink-0 rounded bg-[#D9541E] px-2 py-0.5 font-mono text-[10px] font-semibold text-white">
@@ -224,114 +369,68 @@ function ProjectUiPreview({ projectId }: { projectId: string }) {
     );
   }
 
-  if (projectId === "mega-store") {
-    return (
-      <div className="flex h-full flex-col justify-between bg-[#F3EEE3] p-4 text-[#111111] sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#111111]/10 pb-3">
-          <div className="flex min-w-0 items-center gap-2">
-            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#D9541E]" />
-            <span className="truncate font-mono text-[11px] font-semibold">
-              megastore-flame.vercel.app
-            </span>
-          </div>
-          <span className="shrink-0 rounded-md bg-[#D9541E]/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#D9541E]">
-            LIVE
-          </span>
-        </div>
-
-        <div className="my-4 space-y-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#111111] font-mono text-[10px] font-bold text-[#F3EEE3]">
-                MS
-              </span>
-              <span className="text-sm font-bold tracking-[0.06em] uppercase">
-                MEGA STORE
-              </span>
-            </div>
-            <span className="font-mono text-[10px] font-semibold text-[#D9541E]">
-              COLLECTION 26
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-3">
-            {[
-              { name: "Featured Drop", tag: "Curated" },
-              { name: "New Arrivals", tag: "24 Items" },
-              { name: "Quick Cart", tag: "Instant UI" },
-            ].map((item, idx) => (
-              <div
-                key={item.name}
-                className={cn(
-                  "rounded-xl border p-2.5 shadow-2xs",
-                  idx === 0
-                    ? "border-[#D9541E]/35 bg-[#FFFFFF]"
-                    : "border-[#111111]/10 bg-[#FAF7F2]"
-                )}
-              >
-                <div className="text-[11px] font-semibold text-[#111111]">
-                  {item.name}
-                </div>
-                <div className="mt-1 font-mono text-[10px] text-[#D9541E]">
-                  {item.tag}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#111111]/10 bg-[#FAF7F2] px-3.5 py-2.5 text-xs">
-          <span className="font-mono text-[10.5px] text-[#5C554C]">
-            Browse Catalog • Responsive Storefront
-          </span>
-          <span className="rounded-lg bg-[#111111] px-2.5 py-1 text-[10px] font-semibold text-[#F3EEE3]">
-            Shop Live →
-          </span>
-        </div>
-      </div>
-    );
-  }
-
-  // Retail Inventory & PO Engine
+  // MEGA STORE
   return (
-    <div className="flex h-full flex-col justify-between bg-[#FAF7F2] p-4 text-[#111111] sm:p-5">
+    <div className="flex h-full flex-col justify-between bg-[#F3EEE3] p-4 text-[#111111] sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#111111]/10 pb-3">
-        <span className="font-mono text-[11px] font-semibold">
-          Retail Inventory &amp; PO Engine
-        </span>
-        <span className="rounded bg-[#111111] px-2 py-0.5 font-mono text-[10px] text-[#F3EEE3]">
-          POSTGRESQL
+        <div className="flex min-w-0 items-center gap-2">
+          <ProjectLogo projectId="mega-store" size="sm" />
+          <span className="truncate font-mono text-[11px] font-semibold">
+            megastore-flame.vercel.app
+          </span>
+        </div>
+        <span className="shrink-0 rounded-md bg-[#D9541E]/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#D9541E]">
+          LIVE
         </span>
       </div>
 
-      <div className="my-4 space-y-2">
-        {[
-          { sku: "SKU-4012 • Cotton Crew", avail: "14 left", lock: "Reserved: 6" },
-          { sku: "SKU-8821 • Utility Pack", avail: "Low (3)", lock: "PO Ready" },
-        ].map((row) => (
-          <div
-            key={row.sku}
-            className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#111111]/10 bg-white px-3.5 py-2.5"
-          >
-            <div className="min-w-0">
-              <div className="truncate text-xs font-semibold">{row.sku}</div>
-              <div className="font-mono text-[10px] text-[#5C554C]">
-                {row.avail}
-              </div>
-            </div>
-            <span className="shrink-0 rounded-md bg-[#D9541E]/12 px-2 py-1 font-mono text-[10px] font-semibold text-[#D9541E]">
-              {row.lock}
+      <div className="my-4 space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#111111] font-mono text-[10px] font-bold text-[#F3EEE3]">
+              MS
+            </span>
+            <span className="text-sm font-bold tracking-[0.06em] uppercase">
+              MEGA STORE
             </span>
           </div>
-        ))}
+          <span className="font-mono text-[10px] font-semibold text-[#D9541E]">
+            COLLECTION 26
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-3">
+          {[
+            { name: "Featured Drop", tag: "Curated" },
+            { name: "New Arrivals", tag: "24 Items" },
+            { name: "Quick Cart", tag: "Instant UI" },
+          ].map((item, idx) => (
+            <div
+              key={item.name}
+              className={cn(
+                "rounded-xl border p-2.5 shadow-2xs",
+                idx === 0
+                  ? "border-[#D9541E]/35 bg-[#FFFFFF]"
+                  : "border-[#111111]/10 bg-[#FAF7F2]"
+              )}
+            >
+              <div className="text-[11px] font-semibold text-[#111111]">
+                {item.name}
+              </div>
+              <div className="mt-1 font-mono text-[10px] text-[#D9541E]">
+                {item.tag}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#111111] px-3.5 py-2.5 text-xs text-[#F3EEE3]">
-        <span className="font-mono text-[10.5px]">
-          Virtual Reserve Stock-Locking
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#111111]/10 bg-[#FAF7F2] px-3.5 py-2.5 text-xs">
+        <span className="font-mono text-[10.5px] text-[#5C554C]">
+          Browse Catalog • Responsive Storefront
         </span>
-        <span className="rounded-md bg-[#D9541E] px-2.5 py-1 text-[10px] font-semibold text-white">
-          Send WhatsApp PO →
+        <span className="rounded-lg bg-[#111111] px-2.5 py-1 text-[10px] font-semibold text-[#F3EEE3]">
+          Shop Live →
         </span>
       </div>
     </div>
@@ -426,13 +525,13 @@ function ProjectBentoRow({
         ease: [0.22, 1, 0.36, 1],
       }}
       className={cn(
-        "grid grid-cols-1 gap-6 rounded-[20px] border bg-[#FAF7F2] p-4 shadow-[0_8px_30px_rgba(17,17,17,0.03)] transition-all duration-300 sm:rounded-[24px] sm:p-8 lg:grid-cols-12 lg:items-stretch lg:gap-8 lg:p-10",
+        "group/card grid grid-cols-1 gap-6 rounded-[20px] border bg-[#FAF7F2] p-4 shadow-[0_8px_30px_rgba(17,17,17,0.03)] transition-all duration-300 sm:rounded-[24px] sm:p-8 lg:grid-cols-12 lg:items-stretch lg:gap-8 lg:p-10",
         isFocused
           ? "border-[#D9541E] ring-2 ring-[#D9541E]/25 shadow-[0_18px_46px_rgba(217,84,30,0.16)]"
           : "border-[#111111]/10"
       )}
     >
-      {/* Left Column: Tags, Title, Summary, Year, Desktop Action CTA */}
+      {/* Left Column: Tags, Logo Badge + Title, Summary, Year, Desktop Action CTA */}
       <div className="flex flex-col justify-between lg:col-span-4">
         <div>
           {/* Mobile & Tablet Top Summary Bar (< lg) */}
@@ -457,9 +556,17 @@ function ProjectBentoRow({
             ))}
           </div>
 
-          <h3 className="mt-4 text-xl font-semibold tracking-tight text-[#111111] sm:text-[1.65rem]">
-            {project.title}
-          </h3>
+          <div className="mt-4 flex items-start gap-3">
+            <ProjectLogo
+              projectId={project.id}
+              size="md"
+              interactive
+              className="mt-1"
+            />
+            <h3 className="min-w-0 flex-1 text-xl font-semibold leading-[1.2] tracking-tight text-[#111111] sm:text-[1.65rem]">
+              {project.title}
+            </h3>
+          </div>
 
           <p className="mt-2.5 text-sm leading-relaxed text-[#5C554C]">
             {project.summary}
@@ -566,15 +673,18 @@ function ProjectLightboxModal({
             className="max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-[20px] border border-[#111111]/15 bg-[#FAF7F2] p-4 shadow-[0_32px_90px_rgba(0,0,0,0.45)] sm:rounded-[24px] sm:p-8"
           >
             <div className="sticky top-0 z-20 -mx-4 -mt-4 mb-4 flex items-start justify-between gap-4 border-b border-[#111111]/10 bg-[#FAF7F2]/95 px-4 pb-3 pt-4 backdrop-blur-sm sm:static sm:mx-0 sm:mt-0 sm:mb-0 sm:bg-transparent sm:px-0 sm:pb-4 sm:pt-0 sm:backdrop-blur-none">
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#D9541E]">
-                  <span>PROJECT {project.number}</span>
-                  <span className="text-[#5C554C]/40">/</span>
-                  <span className="text-[#5C554C]">{project.year}</span>
+              <div className="flex min-w-0 items-start gap-3.5">
+                <ProjectLogo projectId={project.id} size="md" />
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#D9541E]">
+                    <span>PROJECT {project.number}</span>
+                    <span className="text-[#5C554C]/40">/</span>
+                    <span className="text-[#5C554C]">{project.year}</span>
+                  </div>
+                  <h3 className="mt-1 text-xl font-bold leading-[1.2] tracking-tight text-[#111111] sm:text-2xl">
+                    {project.title}
+                  </h3>
                 </div>
-                <h3 className="mt-1 text-xl font-bold tracking-tight text-[#111111] sm:text-2xl">
-                  {project.title}
-                </h3>
               </div>
 
               <button

@@ -227,26 +227,8 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     accentTint: "#D9541E",
   },
   {
-    id: "retail-po",
-    number: "05",
-    title: "Retail Inventory & PO Engine",
-    tags: ["FULL-STACK", "POSTGRESQL", "AUTOMATION"],
-    summary:
-      "Retail inventory dashboard with Virtual Reserve stock-locking and one-click WhatsApp Purchase Order generation.",
-    year: "2026",
-    metric: "1-Click",
-    metricCaption: "PO Generation",
-    actionLabel: "Inspect Preview",
-    highlights: [
-      "Virtual Reserve locking prevents overselling during pending checkouts",
-      "Transactional PostgreSQL stock reconciliation ledger",
-      "Automated vendor Purchase Order formatting sent directly via WhatsApp",
-    ],
-    accentTint: "#111111",
-  },
-  {
     id: "mega-store",
-    number: "06",
+    number: "05",
     title: "MEGA STORE",
     tags: ["E-COMMERCE", "BRAND UI", "VERCEL"],
     summary:
